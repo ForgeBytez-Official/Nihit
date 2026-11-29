@@ -11,12 +11,33 @@
   transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
 }
 
+/* Focused page uses 90% width (10% combined gap) by default, and 95% width (5% combined gap) when both sidebars are open */
+.focused-page .container {
+  width: 90%;
+  max-width: 1720px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1060px) {
+  .focused-page--pdf-open .container {
+    width: 95%;
+    max-width: 1920px;
+  }
+
+  .focused-page--focus-mode.focused-page--pdf-hidden .container,
+  .focused-page--deep-focus.focused-page--pdf-hidden .container {
+    width: 70%;
+    max-width: 1200px;
+  }
+}
+
 /* ==========================================================================
    Deep Focus & Full Screen Rules
    ========================================================================== */
-body.deep-focus-active .layout > .navbar .navbar-subbar__center,
-body.deep-focus-active .layout > .navbar .navbar-subbar__right,
-body.deep-focus-active .layout > .footer {
+body.deep-focus-active .layout>.navbar .navbar-subbar__center,
+body.deep-focus-active .layout>.navbar .navbar-subbar__right,
+body.deep-focus-active .layout>.footer {
   opacity: 0 !important;
   pointer-events: none !important;
   transform: translateY(28px);
@@ -24,14 +45,14 @@ body.deep-focus-active .layout > .footer {
 }
 
 /* Navbar container and subbar smoothly hide at the top when scrolling down in Deep Focus */
-body.deep-focus-active.deep-focus-scrolled-down .layout > .navbar {
+body.deep-focus-active.deep-focus-scrolled-down .layout>.navbar {
   transform: translateY(-110%) !important;
   opacity: 0 !important;
   pointer-events: none !important;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease !important;
 }
 
-body.deep-focus-active .layout > .navbar {
+body.deep-focus-active .layout>.navbar {
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
 }
 
@@ -47,6 +68,7 @@ body.deep-focus-active {
 
 /* Enhanced immersive reading typography in Focus & Deep Focus modes (desktop only, mobile stays proportional) */
 @media (min-width: 641px) {
+
   .focused-page--focus-mode .main-paper-title,
   .focused-page--deep-focus .main-paper-title {
     font-size: clamp(2.35rem, 4.4vw, 3.25rem);
@@ -77,19 +99,30 @@ body.deep-focus-active {
   grid-template-columns: 1fr;
   gap: 2.75rem;
   align-items: start;
-  transition: grid-template-columns 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-columns 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 1060px) {
   .focused-layout {
-    grid-template-columns: minmax(0, 1fr) 330px;
-    align-items: start;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
   }
 
-  .focused-layout--focus-mode {
-    grid-template-columns: minmax(0, 940px);
-    justify-content: center;
-    margin: 0 auto;
+  .focused-main-area {
+    flex: 1 1 0%;
+    min-width: 0;
+    transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      margin 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .focused-sidebars {
+    width: 330px;
+    flex-shrink: 0;
+    margin-left: 2.25rem;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      margin-left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -142,35 +175,51 @@ body.deep-focus-active {
 .focused-sidebars {
   position: relative;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Focused Mode & Deep Focus Mode:
-   Sidebar container stays fixed at the right edge of viewport and slides smoothly offscreen
-   by exactly its width (100%), leaving its exit tab sticking out on the right viewport edge! */
-.focused-page--focus-mode .focused-sidebars,
-.focused-page--deep-focus .focused-sidebars {
-  position: fixed;
-  top: 5.5rem;
-  right: 0;
-  width: 320px;
-  max-width: 85vw;
-  z-index: 998;
-  transform: translateX(100%);
-  pointer-events: auto;
-}
+   Smoothly collapse the right sidebar's flex track to 0px and slide its column offscreen
+   to the right, matching the left PDF preview sidebar's smooth transition! */
+@media (min-width: 1060px) {
 
-.focused-page--deep-focus .focused-sidebars {
-  top: 2rem;
-  z-index: 1001;
-}
+  .focused-page--focus-mode .focused-sidebars,
+  .focused-page--deep-focus .focused-sidebars {
+    width: 0px;
+    margin-left: 0px;
+    pointer-events: none;
+  }
 
-/* The sidebar inner column slides out smoothly without vanishing */
-.focused-page--focus-mode .focused-sidebars__column,
-.focused-page--deep-focus .focused-sidebars__column {
-  opacity: 0.95;
-  pointer-events: auto;
+  .focused-page--focus-mode .focused-sidebars__column,
+  .focused-page--deep-focus .focused-sidebars__column {
+    transform: translateX(5vw);
+    pointer-events: none;
+  }
+
+  .focused-page--focus-mode.focused-page--pdf-hidden .focused-sidebars__column,
+  .focused-page--deep-focus.focused-page--pdf-hidden .focused-sidebars__column {
+    transform: translateX(max(15vw, (100vw - 1200px) / 2));
+  }
+
+  .focused-page--focus-mode .focused-sidebar-item:not(.focused-sidebar-item--reading) .focused-sidebar-card,
+  .focused-page--deep-focus .focused-sidebar-item:not(.focused-sidebar-item--reading) .focused-sidebar-card,
+  .focused-page--focus-mode .reading-elements-card> :not(.reading-elements-tabs-stack),
+  .focused-page--deep-focus .reading-elements-card> :not(.reading-elements-tabs-stack) {
+    opacity: 0;
+  }
+
+  .focused-page--focus-mode .reading-elements-card,
+  .focused-page--deep-focus .reading-elements-card {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .focused-page--focus-mode .reading-elements-tabs-stack,
+  .focused-page--deep-focus .reading-elements-tabs-stack {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 /* Desktop: Sidebar Column floats and sticks smoothly along viewport */
@@ -178,7 +227,9 @@ body.deep-focus-active {
   .focused-sidebars {
     position: -webkit-sticky;
     position: sticky;
-    top: 5.25rem;
+    top: 5.5rem;
+    align-self: flex-start;
+    height: auto;
   }
 }
 
@@ -187,16 +238,21 @@ body.deep-focus-active {
   flex-direction: column;
   gap: 1.15rem;
   position: relative;
+  width: 330px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
 }
 
 .focused-sidebar-item {
   position: relative;
+  width: 100%;
+  display: block;
 }
 
-/* Paper Index card anchored in center of viewport */
+/* Paper Index card */
 .focused-sidebar-item--index {
   position: relative;
-  z-index: 5;
+  z-index: 2;
 }
 
 /* Common Card Styling for the 3 Sidebar Blocks */
@@ -208,7 +264,7 @@ body.deep-focus-active {
   box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.025);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.35s ease;
 }
 
 .focused-sidebar-card:hover {
@@ -325,7 +381,7 @@ body.deep-focus-active {
   font-family: var(--font-subtitle);
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 
+  box-shadow:
     0 12px 30px -4px color-mix(in srgb, var(--color-accent-1) 50%, transparent),
     0 4px 12px rgba(42, 35, 32, 0.15);
   cursor: pointer;
@@ -338,7 +394,9 @@ body.deep-focus-active {
 }
 
 @media (min-width: 1060px) {
-  .focused-floating-exit-btn {
+
+  .focused-floating-exit-btn,
+  .focused-mobile-right-tab {
     display: none;
   }
 }
@@ -352,25 +410,82 @@ body.deep-focus-active {
   }
 
   .focused-layout {
-    gap: 2rem;
-  }
-
-  .focused-sidebars {
-    order: 2;
-    position: static;
-    width: 100%;
-    max-width: 100%;
+    display: block;
   }
 
   .focused-main-area {
-    order: 1;
     width: 100%;
     min-width: 0;
   }
 
+  .focused-sidebars {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(350px, 86vw);
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .focused-page--mobile-right-open .focused-sidebars {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .focused-page--mobile-right-open .focused-mobile-right-tab {
+    left: 1rem;
+  }
+
+  .focused-sidebars__column {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: visible;
+    overscroll-behavior: contain;
+    padding: 5.75rem 1rem 2.5rem;
+    pointer-events: auto;
+  }
+
+  .focused-mobile-right-tab {
+    position: absolute;
+    top: 6.75rem;
+    left: 0;
+    transform: translateX(-100%);
+    transition: left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    writing-mode: vertical-rl;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 0.45rem;
+    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid var(--border-default);
+    border-right: 2px solid var(--color-accent-2);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-subtitle);
+    font-size: 0.725rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: -4px 4px 16px rgba(42, 35, 32, 0.1);
+    z-index: 1000;
+    pointer-events: auto;
+  }
+
   /* In focus or deep focus mode on mobile/tablet, hide sidebars so user has 100% reading space */
   .focused-page--focus-mode .focused-sidebars,
-  .focused-page--deep-focus .focused-sidebars {
+  .focused-page--deep-focus .focused-sidebars,
+  .focused-page--focus-mode .pdf-preview-sidebar,
+  .focused-page--deep-focus .pdf-preview-sidebar {
     display: none !important;
   }
 

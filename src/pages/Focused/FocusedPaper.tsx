@@ -5,7 +5,7 @@ import { BookOpen } from 'lucide-react'
 import { animFadeUp, animStaggerContainer } from '../../lib/animations'
 import { getPaperById } from '../../data/research_papers/researchPapers'
 import { downloadFile, paperDownloadUrl, paperDownloadName } from '../../functions/download/download'
-import { openPdfInTab } from '../../functions/pdf_preview/pdfPreview'
+import { PdfPreview } from '../../functions/pdf_preview/pdfPreview'
 import { citationFormats } from '../../functions/citation/citation'
 import { printPaper } from '../../functions/print/print'
 import { isLocalhost, copyToClipboard } from '../../functions/share/share'
@@ -34,6 +34,8 @@ export default function FocusedPaper() {
   const [citationCopied, setCitationCopied] = useState(false)
   const [isFocusedMode, setIsFocusedMode] = useState(false)
   const [isDeepFocus, setIsDeepFocus] = useState(false)
+  const [isPdfDrawerOpen, setIsPdfDrawerOpen] = useState(false)
+  const [isMobileRightOpen, setIsMobileRightOpen] = useState(false)
   const [activeSectionId, setActiveSectionId] = useState<string>('section-abstract')
 
   const observerRef = useRef<IntersectionObserver | null>(null)
@@ -41,6 +43,8 @@ export default function FocusedPaper() {
   useEffect(() => {
     setIsFocusedMode(false)
     setIsDeepFocus(false)
+    setIsPdfDrawerOpen(false)
+    setIsMobileRightOpen(false)
     document.body.classList.remove('deep-focus-active')
     document.body.classList.remove('deep-focus-scrolled-down')
     window.scrollTo(0, 0)
@@ -237,8 +241,28 @@ export default function FocusedPaper() {
     showNotification('Download started')
   }
 
+  const handleTogglePdfDrawer = useCallback(() => {
+    setIsPdfDrawerOpen(prev => {
+      const next = !prev
+      if (next && typeof window !== 'undefined' && window.innerWidth < 1060) {
+        setIsMobileRightOpen(false)
+      }
+      return next
+    })
+  }, [])
+
+  const handleToggleMobileRight = useCallback(() => {
+    setIsMobileRightOpen(prev => {
+      const next = !prev
+      if (next) {
+        setIsPdfDrawerOpen(false)
+      }
+      return next
+    })
+  }, [])
+
   const handlePreview = () => {
-    openPdfInTab(paper.pdf)
+    handleTogglePdfDrawer()
   }
 
   const handleShare = async () => {
@@ -300,6 +324,8 @@ export default function FocusedPaper() {
     <main
       className={`focused-page ${isFocusedMode ? 'focused-page--focus-mode' : ''} ${
         isDeepFocus ? 'focused-page--deep-focus' : ''
+      } ${!isPdfDrawerOpen ? 'focused-page--pdf-hidden' : 'focused-page--pdf-open'} ${
+        isMobileRightOpen ? 'focused-page--mobile-right-open' : ''
       }`}
     >
       <div className="container">
@@ -309,6 +335,15 @@ export default function FocusedPaper() {
           variants={animStaggerContainer}
           className={`focused-layout ${isFocusedMode || isDeepFocus ? 'focused-layout--focus-mode' : ''}`}
         >
+          {/* PDF Preview Drawer on the left - identical pattern to Library Filter Archive sidebar */}
+          <PdfPreview
+            pdfUrl={paper.pdf}
+            paperTitle={paper.title}
+            isOpen={isPdfDrawerOpen}
+            onToggle={handleTogglePdfDrawer}
+            onDownload={handleDownload}
+          />
+
           {/* =================================================================
               MAIN CONTENT AREA
               ================================================================= */}
@@ -376,15 +411,24 @@ export default function FocusedPaper() {
 
           {/* =================================================================
               SIDEBAR AREA
-              All 3 containers scroll naturally with CSS sticky:
-              1. Reading Elements (Top - includes outset sticky Focus/Deep buttons)
-              2. Paper Index (Middle - Centered in viewport height, stops at top/bottom)
-              3. Interactive Metadata (Bottom)
+              All 3 containers enter nicely from the right edge with smooth reveal,
+              and stick smoothly to the top as the user scrolls down the paper.
               ================================================================= */}
           <aside className="focused-sidebars">
+            {/* Mobile/Tablet outset toggle tab */}
+            <button
+              type="button"
+              onClick={handleToggleMobileRight}
+              className="focused-mobile-right-tab"
+              title={isMobileRightOpen ? 'Hide Tools' : 'Paper Tools'}
+              aria-label={isMobileRightOpen ? 'Hide Tools' : 'Paper Tools'}
+            >
+              <BookOpen size={14} />
+              <span>{isMobileRightOpen ? 'Hide' : 'Tools'}</span>
+            </button>
             <div className="focused-sidebars__column">
-              {/* 1. Reading Elements (Top) */}
-              <div className="focused-sidebar-item">
+              {/* 1. Reading Elements (Top - includes outset sticky Focus/Deep buttons) */}
+              <div className="focused-sidebar-item focused-sidebar-item--reading">
                 <ReadingElementsSidebar
                   paper={paper}
                   isFocusedMode={isFocusedMode}
@@ -399,7 +443,7 @@ export default function FocusedPaper() {
                 />
               </div>
 
-              {/* 2. Paper Index (Middle - Pure CSS sticky centered on viewport height) */}
+              {/* 2. Paper Index (Middle - Table of contents) */}
               <div className="focused-sidebar-item focused-sidebar-item--index">
                 <PaperIndexSidebar
                   sections={paper.sections || []}
@@ -409,7 +453,7 @@ export default function FocusedPaper() {
               </div>
 
               {/* 3. Interactive Metadata (Bottom) */}
-              <div className="focused-sidebar-item">
+              <div className="focused-sidebar-item focused-sidebar-item--meta">
                 <InteractiveMetadataSidebar
                   paper={paper}
                   onCopyText={handleCopyArbitrary}

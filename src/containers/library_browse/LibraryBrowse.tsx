@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { animFadeUp } from '../../lib/animations'
 import { getAllPapers, getGenres } from '../../data/research_papers/researchPapers'
 import { PaperCard } from '../../components/ui/PaperCard/PaperCard'
+import { ScrollSection } from '../../lib/ScrollSection'
 import {
   Filter,
   X,
@@ -19,7 +20,9 @@ import './LibraryBrowse.css'
 
 export function LibraryBrowse() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [sidebarHidden, setSidebarHidden] = useState(false)
+  const [sidebarHidden, setSidebarHidden] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  )
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
   // Pagination / Expansion toggles for each filter section (Max 10 initially)
@@ -434,7 +437,7 @@ export function LibraryBrowse() {
               </div>
             ) : (
               Array.from(papersByGenre.entries()).map(([genreName, papersInGenre]) => (
-                <section key={genreName} className="library-genre-section">
+                <ScrollSection key={genreName} as="section" className="library-genre-section">
                   <div className="library-genre-section__header">
                     <div className="library-genre-section__title-wrap">
                       <h2 className="library-genre-section__title">{genreName}</h2>
@@ -451,7 +454,7 @@ export function LibraryBrowse() {
                       </div>
                     ))}
                   </div>
-                </section>
+                </ScrollSection>
               ))
             )}
           </main>

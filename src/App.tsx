@@ -1,15 +1,17 @@
 import { BrowserRouter } from 'react-router-dom'
 import { Layout } from './components/layout/Layout/Layout'
 import { ToastProvider } from './components/ui/Toast'
+import { SmoothScrollProvider } from './lib/smoothScroll'
 
-// Full react-router-dom routing. Each page is a folder with its own sections;
-// sections can be linked to via URL fragments for auto-scroll later.
+// Full react-router-dom routing with Lenis smooth scrolling.
 export default function App() {
   return (
     <BrowserRouter>
-      <ToastProvider>
-        <Layout />
-      </ToastProvider>
+      <SmoothScrollProvider>
+        <ToastProvider>
+          <Layout />
+        </ToastProvider>
+      </SmoothScrollProvider>
     </BrowserRouter>
   )
 }

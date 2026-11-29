@@ -1,6 +1,6 @@
-// PDF preview logic. A paper's PDF is served as a static asset URL; this
-// module centralizes the URL resolution and the "open in new tab" fallback
-// so the preview component stays thin.
+// PDF preview logic & exports
+export * from './PdfPreview'
+export { default } from './PdfPreview'
 
 export interface PdfPreviewOptions {
   page?: number
@@ -21,5 +21,3 @@ export function pdfPreviewUrl(paperPdf: string, options: PdfPreviewOptions = {})
 export function openPdfInTab(url: string, target = '_blank'): Window | null {
   return window.open(url, target, 'noopener,noreferrer')
 }
-
-export default { pdfPreviewUrl, openPdfInTab }

@@ -1,12 +1,67 @@
 import type { Variants } from 'framer-motion';
 
+export type ClosestEdge = 'top' | 'bottom' | 'left' | 'right' | 'auto';
+
+/**
+ * Returns dynamic show/hide variants based on the closest edge of the screen.
+ * When scrolling down or exiting from top, items exit to/enter from top.
+ * When exiting to/entering from bottom, items transition smoothly from bottom.
+ * Items can also enter from left/right or auto-calculated closest edge.
+ */
+export const getEdgeVariants = (edge: ClosestEdge = 'bottom'): Variants => {
+  const getOffset = (e: ClosestEdge) => {
+    switch (e) {
+      case 'top':
+        return { x: 0, y: -64 }
+      case 'left':
+        return { x: -64, y: 0 }
+      case 'right':
+        return { x: 64, y: 0 }
+      case 'bottom':
+      default:
+        return { x: 0, y: 64 }
+    }
+  }
+
+  const offset = getOffset(edge)
+
+  return {
+    hidden: {
+      opacity: 0,
+      x: offset.x,
+      y: offset.y,
+      scale: 0.96,
+      transition: {
+        duration: 0.45,
+        ease: [0.32, 0, 0.67, 0], // Fast, responsive hide
+      },
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.65,
+        ease: [0.16, 1, 0.3, 1], // Rich smooth cubic bezier reveal
+      },
+    },
+  }
+}
+
 // 1. Standard Fade & Slide Up (Best for general page content)
 export const animFadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { 
+    opacity: 0, 
+    y: 50,
+    scale: 0.97,
+    transition: { duration: 0.45, ease: [0.32, 0, 0.67, 0] } 
+  },
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } 
+    scale: 1,
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } 
   }
 };
 

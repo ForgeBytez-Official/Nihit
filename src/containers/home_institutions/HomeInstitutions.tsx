@@ -17,10 +17,9 @@ export function HomeInstitutions() {
         <div className="home-institutions-banner">
           <div className="home-institutions-info">
             <span className="home-institutions-eyebrow">Academic Coverage</span>
-            <h3 className="home-institutions-title">Partnering with Leading Scholars and Universities</h3>
+            <h3 className="home-institutions-title">Active papers from Universities from each and every District of Bangladesh</h3>
             <p className="home-institutions-desc">
-              Papers in the nihit catalog represent seminal research published in Bangladesh Agricultural University, 
-              veterinary councils, and international open scientific forums.
+              All papers in Nihit is taken from online open sources from various authors and Academics / Universities across the Country
             </p>
             <div className="home-institutions-pills">
               {institutions.map((inst, index) => (
@@ -35,10 +34,10 @@ export function HomeInstitutions() {
           <div className="home-institutions-cta">
             <div className="home-institutions-cta-card">
               <Globe2 size={32} className="text-[var(--color-accent-2)]" />
-              <h4>Submit Your Research</h4>
-              <p>Have an open-access paper or dataset you want indexed in the nihit archive?</p>
+              <h4>Collaborate with your Research</h4>
+              <p>Have an paper you want to contribute with?</p>
               <Link to="/contact" className="home-institutions-cta-btn">
-                <span>Contact Submissions Team</span>
+                <span>Get in touch with the Nihit team</span>
                 <ExternalLink size={14} />
               </Link>
             </div>

@@ -1,0 +1,275 @@
+/* ==========================================================================
+   PDF Preview Sidebar / Drawer Component Styles
+   Modeled after library-sidebar: sticky, outset toggle tab, themed design
+   ========================================================================== */
+
+.pdf-preview-sidebar {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .pdf-preview-sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 5.5rem;
+    z-index: 50;
+    width: 380px;
+    flex-shrink: 0;
+    margin-right: 2.25rem;
+    align-self: flex-start;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      margin-right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pdf-preview-sidebar__card {
+    width: 380px;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease;
+  }
+
+  /* When hidden, collapse the flex track smoothly to 0px and slide the card offscreen */
+  .focused-page--pdf-hidden .pdf-preview-sidebar {
+    width: 0px;
+    margin-right: 0px;
+    pointer-events: none;
+  }
+
+  .focused-page--pdf-hidden .pdf-preview-sidebar__card {
+    transform: translateX(calc(-100% - 5vw));
+    opacity: 0;
+  }
+
+  .focused-page--pdf-hidden .pdf-preview-sidebar__toggle-tab {
+    left: calc(-1 * max(5vw, (100vw - 1720px) / 2));
+    right: auto;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .focused-page--focus-mode.focused-page--pdf-hidden .pdf-preview-sidebar__toggle-tab,
+  .focused-page--deep-focus.focused-page--pdf-hidden .pdf-preview-sidebar__toggle-tab {
+    left: calc(-1 * max(15vw, (100vw - 1200px) / 2));
+  }
+}
+
+/* Outset button sticking outside the sidebar container - desktop only */
+.pdf-preview-sidebar__toggle-tab {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pdf-preview-sidebar__toggle-tab {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+    transform: translateX(100%);
+    writing-mode: vertical-rl;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 0.45rem;
+    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid var(--border-default);
+    border-left: 2px solid var(--color-accent-1);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-primary);
+    font-family: var(--font-subtitle);
+    font-size: 0.725rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow:
+      5px 6px 18px -2px rgba(42, 35, 32, 0.08),
+      2px 2px 6px rgba(42, 35, 32, 0.04);
+    white-space: nowrap;
+    user-select: none;
+    z-index: 100;
+    pointer-events: auto;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pdf-preview-sidebar__toggle-tab:hover {
+    background: var(--color-accent-1);
+    border-color: var(--color-accent-1);
+    color: #FFFFFF;
+    box-shadow: 6px 8px 22px -2px color-mix(in srgb, var(--color-accent-1) 40%, transparent);
+  }
+}
+
+/* Card Container */
+.pdf-preview-sidebar__card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: 0 4px 20px -2px rgba(42, 35, 32, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: calc(100vh - 8rem);
+  max-height: 820px;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+/* Header */
+.pdf-preview-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.pdf-preview-sidebar__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pdf-preview-sidebar__title {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pdf-preview-sidebar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pdf-preview-sidebar__action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdf-preview-sidebar__action-btn:hover {
+  background: color-mix(in srgb, var(--color-accent-1) 10%, transparent);
+  border-color: var(--color-accent-1);
+  color: var(--color-accent-1);
+}
+
+.pdf-preview-sidebar__mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 1059px) {
+  .pdf-preview-sidebar {
+    position: fixed;
+    top: 4.75rem;
+    left: 0;
+    bottom: 0;
+    width: min(360px, 86vw);
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .focused-page--pdf-open .pdf-preview-sidebar {
+    transform: translateX(0);
+  }
+
+  .pdf-preview-sidebar__toggle-tab {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+    transform: translateX(100%);
+    writing-mode: vertical-rl;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 0.45rem;
+    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid var(--border-default);
+    border-left: 2px solid var(--color-accent-1);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-primary);
+    font-family: var(--font-subtitle);
+    font-size: 0.725rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 4px 4px 16px rgba(42, 35, 32, 0.1);
+    z-index: 1000;
+  }
+
+  .pdf-preview-sidebar__card {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 1rem;
+  }
+
+  .pdf-preview-sidebar__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* Viewer Frame & embedpdf styling */
+.pdf-preview-sidebar__viewer-wrap {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--bg-primary) 60%, var(--bg-surface));
+  position: relative;
+}
+
+/* Custom element display: block so it fills the container height */
+.pdf-preview-embedpdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fallback embed / iframe */
+.pdf-preview-sidebar__frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.pdf-preview-sidebar__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+.pdf-preview-sidebar__empty p {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}

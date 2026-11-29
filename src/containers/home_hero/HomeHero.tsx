@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   BookOpen,
   Library as LibraryIcon,
@@ -9,7 +8,6 @@ import {
   TrendingUp,
   CheckCircle2
 } from 'lucide-react'
-import { animFadeUp, animStaggerContainer } from '../../lib/animations'
 import { getAllPapers, getPaperCount, getGenres } from '../../data/research_papers/researchPapers'
 import { FormattedAuthorName } from '../../components/ui/AuthorMark/AuthorMark'
 import '../../components/ui/AuthorMark/AuthorMark.css'
@@ -24,9 +22,9 @@ export function HomeHero() {
     <section className="home-hero">
       <div className="container">
         <div className="home-hero__inner">
-          <motion.div initial="hidden" animate="visible" variants={animFadeUp} className="home-hero__content">
+          <div className="home-hero__content">
             <h1 className="home-hero__title">
-              Bangladesh's scholarship, <span className="home-hero__accent">freely accessible</span> to the world.
+              Bangladesh's very own <span className="home-hero__accent">Research Archive</span>, <br /> freely accessible to all.
             </h1>
 
             <p className="home-hero__description">
@@ -48,19 +46,14 @@ export function HomeHero() {
             </div>
 
             {/* Stat Counters */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={animStaggerContainer}
-              className="home-hero__stats"
-            >
+            <div className="home-hero__stats">
               <div className="home-hero__stat">
                 <p className="home-hero__stat-value home-hero__stat-value--accent-1">{count}</p>
                 <p className="home-hero__stat-label">papers online</p>
               </div>
               <div className="home-hero__stat">
                 <p className="home-hero__stat-value home-hero__stat-value--accent-2">{genres.length}</p>
-                <p className="home-hero__stat-label">research disciplines</p>
+                <p className="home-hero__stat-label">research genres</p>
               </div>
               <div className="home-hero__stat">
                 <p className="home-hero__stat-value home-hero__stat-value--accent-3">CC BY 4.0</p>
@@ -70,17 +63,11 @@ export function HomeHero() {
                 <p className="home-hero__stat-value home-hero__stat-value--accent-1">100%</p>
                 <p className="home-hero__stat-label">free & accessible</p>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Interactive Visual Spotlight Panel */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={animFadeUp}
-            transition={{ delay: 0.15 }}
-            className="home-hero__visual"
-          >
+          <div className="home-hero__visual">
             <div className="home-hero__preview-panel">
               <div className="home-hero__preview-header">
                 <div className="home-hero__preview-dots">
@@ -134,7 +121,7 @@ export function HomeHero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

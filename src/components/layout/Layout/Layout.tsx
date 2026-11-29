@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Navbar } from '../Navbar/Navbar'
 import { Footer } from '../Footer/Footer'
 import { SearchBar } from '../../searchbar'
+import { useSmoothScroll } from '../../../lib/smoothScroll'
 import Home from '../../../pages/Home/Home'
 import Library from '../../../pages/Library/Library'
 import FocusedPaper from '../../../pages/Focused/FocusedPaper'
@@ -15,11 +16,12 @@ import './Layout.css'
 
 export function Layout() {
   const location = useLocation()
+  const { scrollTo } = useSmoothScroll()
 
-  // Reset scroll whenever the route changes.
+  // Reset scroll whenever the route changes using Lenis instant reset.
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [location.pathname])
+    scrollTo(0, { immediate: true })
+  }, [location.pathname, scrollTo])
 
   return (
     <div className="layout">
