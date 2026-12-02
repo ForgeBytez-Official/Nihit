@@ -70,3 +70,17 @@
   pointer-events: none;
   transform: translateY(-8px) scale(0.95);
 }
+
+@media (max-width: 640px) {
+  .universal-back-btn {
+    height: 30px;
+    padding: 0 0.7rem 0 0.35rem;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+  }
+
+  .universal-back-btn__icon {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}

@@ -30,20 +30,6 @@
   transform: translateX(-3px);
 }
 
-.legal-page__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-accent-1) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-accent-1) 25%, transparent);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent-1);
-  width: fit-content;
-}
-
 .legal-page__title {
   font-family: var(--font-title);
   font-size: clamp(2.25rem, 4.4vw, 3.25rem);
@@ -141,4 +127,3 @@
   color: var(--text-primary);
   line-height: 1.5;
 }
-

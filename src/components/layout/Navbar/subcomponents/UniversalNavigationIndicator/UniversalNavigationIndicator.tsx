@@ -32,9 +32,9 @@ export function UniversalNavigationIndicator() {
       let label: string
       let isPaper = false
       if (seg === 'library') {
-        label = 'Library'
+        label = 'Papers Library'
       } else if (seg === 'about') {
-        label = 'About'
+        label = 'About The Project'
       } else if (seg === 'contact' || seg === 'contact-us') {
         label = 'Contact Us'
       } else if (index > 0 && segments[index - 1] === 'library') {

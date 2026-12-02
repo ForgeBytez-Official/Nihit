@@ -5,22 +5,22 @@ export function AboutWorkflow() {
     {
       step: '01',
       title: 'Sourcing & Ingestion',
-      desc: 'Scientific literature is ingested directly from verified journals, university presses, and institutional repositories with author approval.'
+      desc: 'We scout out the internet to find out all the papers that have been abandoned and no one reads them anymore and bring them back to live in this site. Other then that were actively in talk with Universtities, Research Institiutes, Researchers, Academics to get access to verified papers and show them along the opensource papers we have from scouting the internet'
     },
     {
       step: '02',
       title: 'Metadata Extraction',
-      desc: 'Automated and human-verified parsing extracts author affiliations, DOIs, publication dates, abstracts, methodology, and citations.'
+      desc: 'We have made an automated & human-verified parsing to extract author affiliations, DOIs, publication dates, abstracts, methodology, and citations, author data and various other informations'
     },
     {
       step: '03',
       title: 'Dual Reading Formats',
-      desc: 'Each paper is mapped to high-fidelity PDF documents alongside a responsive web reader tailored for rapid desktop or mobile study.'
+      desc: 'To make it easier for our users we turn each and every paper into a dual reading mode where the user can either read the paper in a preview of the original PDF file or read from the site itself'
     },
     {
       step: '04',
       title: 'Citation & Dissemination',
-      desc: 'Scholars generate APA and BibTeX citations instantaneously, export assets, and share research outputs worldwide.'
+      desc: 'Scholars generate APA and BibTeX citations instantaneously, export assets, and share research outputs worldwide. and many more features alongside the paper making it easier for anyone to cite, curate and share'
     }
   ]
 

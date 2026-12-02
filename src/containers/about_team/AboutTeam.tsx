@@ -6,8 +6,8 @@ export function AboutTeam() {
   const teamMembers = [
     {
       name: 'Curatorial & Review Board',
-      role: 'Literature Verification',
-      bio: 'Ensuring DOI precision, peer-review validation, and structured accuracy across agricultural and biological sciences.'
+      role: 'Verification',
+      bio: "Ensuring DOI precision, peer-review validation, and structured accuracy across agricultural and biological sciences. Most of the times they are done by indivituals from universities and research institutions, if not it is done by Nihit's very own team"
     },
     {
       name: 'Open Archive Engineering',
@@ -15,9 +15,9 @@ export function AboutTeam() {
       bio: 'Designing responsive web reader interfaces, metadata schemas, and fast search indexing for uninterrupted access.'
     },
     {
-      name: 'Scholarly Communications',
+      name: 'Communications',
       role: 'Institutional Outreach',
-      bio: 'Connecting university departments and independent researchers across Bangladesh to bring their work to the open archive.'
+      bio: 'As we are focused on growing the project into a more rich enviroment and resource for the community, we are also very focused on collaborating with various Insititutions,Universities and Organizations to bring in house papers and other research segments into Nihit'
     }
   ]
 
@@ -45,8 +45,8 @@ export function AboutTeam() {
         {/* Action CTA Box */}
         <div className="about-cta-banner">
           <div className="about-cta-text">
-            <h3>Interested in Contributing or Sponsoring an Archive Dataset?</h3>
-            <p>nihit is developed under the digital studio <strong>forgebytez</strong> based in Chittagong. We welcome research submissions from scholars and university faculties.</p>
+            <h3>Interested in Contributing or Sponsorships?</h3>
+            <p>Nihit is currently being developed under <strong>forgebytez studio</strong> based in Chittagong, Bangladesh. We welcome research submissions from scholars and university faculties.</p>
           </div>
           <div className="about-cta-actions">
             <Link to="/contact" className="about-cta-btn about-cta-btn--primary">

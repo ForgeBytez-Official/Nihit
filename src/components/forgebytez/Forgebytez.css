@@ -1,0 +1,175 @@
+/* Forgebytez Studio Badge - B&W Syne Rounded Square */
+.forgebytez-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8125rem;
+  color: #F8F8FF;
+  background: #1B1B1B;
+  border: 1px solid #2e2e2e;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  width: fit-content;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.9);
+}
+
+.forgebytez-badge__label {
+  font-size: 0.75rem;
+  color: #b7b7b7;
+  font-weight: 400;
+}
+
+.forgebytez-badge__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #F8F8FF;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.forgebytez-badge__link:hover {
+  opacity: 0.88;
+}
+
+.forgebytez-badge__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  letter-spacing: -0.05em;
+}
+
+.forgebytez-badge__forge {
+  font-weight: 700;
+  color: #F8F8FF;
+  z-index: 1;
+}
+
+.forgebytez-badge__bytez {
+  font-weight: 400;
+  background: #b7b7b7;
+  color: #1B1B1B;
+  padding: 0.04rem 0.28rem;
+  margin-left: -0.25rem;
+  z-index: 0;
+}
+
+.forgebytez-badge__city {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #b7b7b7;
+}
+
+.forgebytez-inline-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgebytez-inline-link:hover {
+  color: var(--color-accent-1);
+  text-decoration: underline;
+}
+
+.forgebytez-badge__bytez {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.forgebytez-badge__tm {
+  font-size: 0.45rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: 1px;
+  margin-top: -1px;
+  letter-spacing: 0.02em;
+  color: #1B1B1B;
+}
+
+.forgebytez-badge__bytez {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.forgebytez-badge__tm {
+  font-size: 0.25rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: -5px;
+  margin-top: 1px;
+  letter-spacing: 0.02em;
+  color: #1B1B1B;
+}
+
+/* Variant 2: Inverted (Light) */
+.forgebytez-badge--light {
+  color: #1B1B1B;
+  background: #F8F8FF;
+  border-color: #d4d4dc;
+}
+
+.forgebytez-badge--light .forgebytez-badge__label,
+.forgebytez-badge--light .forgebytez-badge__city {
+  color: #484848;
+}
+
+.forgebytez-badge--light .forgebytez-badge__link,
+.forgebytez-badge--light .forgebytez-badge__forge {
+  color: #1B1B1B;
+}
+
+.forgebytez-badge--light .forgebytez-badge__bytez {
+  background: #484848;
+  color: #F8F8FF;
+}
+
+.forgebytez-badge--light .forgebytez-badge__tm {
+  color: #F8F8FF;
+}
+
+/* No-background option (works for both dark and light variants) */
+.forgebytez-badge--no-bg {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Variant 2: Inverted (Light) */
+.forgebytez-badge--light {
+  color: #1B1B1B;
+  background: #F8F8FF;
+  border-color: #d4d4dc;
+}
+
+.forgebytez-badge--light .forgebytez-badge__label,
+.forgebytez-badge--light .forgebytez-badge__city {
+  color: #484848;
+}
+
+.forgebytez-badge--light .forgebytez-badge__link,
+.forgebytez-badge--light .forgebytez-badge__forge {
+  color: #1B1B1B;
+}
+
+.forgebytez-badge--light .forgebytez-badge__bytez {
+  background: #484848;
+  color: #F8F8FF;
+}
+
+.forgebytez-badge--light .forgebytez-badge__tm {
+  color: #F8F8FF;
+}
+
+/* No-background option (works for both dark and light variants) */
+.forgebytez-badge--no-bg {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}

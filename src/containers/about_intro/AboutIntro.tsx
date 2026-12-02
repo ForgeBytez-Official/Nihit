@@ -24,25 +24,25 @@ export function AboutIntro() {
           <div className="about-intro__stat-card">
             <span className="about-intro__stat-num text-[var(--color-accent-1)]">{count}</span>
             <span className="about-intro__stat-title">Cataloged Papers</span>
-            <span className="about-intro__stat-subtitle">Full text & metadata indexed</span>
+            <span className="about-intro__stat-subtitle">Full text & metadata indexing</span>
           </div>
 
           <div className="about-intro__stat-card">
             <span className="about-intro__stat-num text-[var(--color-accent-2)]">{genres.length}</span>
             <span className="about-intro__stat-title">Research Genres</span>
-            <span className="about-intro__stat-subtitle">From Agronomy to Biomedicine</span>
+            <span className="about-intro__stat-subtitle">From Agriculture to Computer Science</span>
           </div>
 
           <div className="about-intro__stat-card">
             <span className="about-intro__stat-num text-[var(--color-accent-3)]">CC BY 4.0</span>
-            <span className="about-intro__stat-title">Licensing Model</span>
+            <span className="about-intro__stat-title">Papers licensing Model</span>
             <span className="about-intro__stat-subtitle">Free to share, adapt & cite</span>
           </div>
 
           <div className="about-intro__stat-card">
             <span className="about-intro__stat-num text-[var(--color-accent-1)]">0৳</span>
-            <span className="about-intro__stat-title">Cost to Read or Publish</span>
-            <span className="about-intro__stat-subtitle">Completely open-access</span>
+            <span className="about-intro__stat-title">Cost to Read</span>
+            <span className="about-intro__stat-subtitle">Completely free without ever costing you a penny</span>
           </div>
         </div>
       </div>

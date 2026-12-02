@@ -22,19 +22,19 @@ const navItems: NavItem[] = [
   {
     id: 'home',
     to: '/',
-    label: 'Home',
+    label: 'Overview',
     exact: true,
   },
   {
     id: 'library',
     to: '/library',
-    label: 'Library',
+    label: 'Papers Library',
     exact: false,
   },
   {
     id: 'about',
     to: '/about',
-    label: 'About',
+    label: 'About The Project',
     exact: true,
   },
 ]
@@ -114,11 +114,8 @@ export function Navbar() {
     >
       <header className="navbar-container">
         <div className="navbar__inner">
-          {/* Left: Brand name & logo */}
+          {/* Left: Brand name */}
           <Link to="/" className="navbar__brand" aria-label="Nihit homepage">
-            <span className="navbar__brand-mark" aria-hidden>
-              <span className="navbar__brand-glow" />
-            </span>
             <div className="navbar__brand-title-group">
               <span className="navbar__brand-text">
                 Nihit
@@ -126,7 +123,7 @@ export function Navbar() {
               </span>
               <span className="navbar__brand-tagline-wrap">
                 <span className="navbar__brand-pulse" title="Archive Live & Active" />
-                <span className="navbar__brand-tagline">BD based open archive</span>
+                <span className="navbar__brand-tagline">BD based research archive</span>
               </span>
             </div>
           </Link>
@@ -243,10 +240,10 @@ export function Navbar() {
           <AnimatePresence>
             {showBackAndPath && (
               <motion.div
-                initial={{ opacity: 0, y: -12, scale: 0.94 }}
+                initial={{ opacity: 0, y: -44, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.94 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -44, scale: 0.92 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <UniversalBackButton />
               </motion.div>
@@ -258,10 +255,10 @@ export function Navbar() {
           <AnimatePresence>
             {showBackAndPath && (
               <motion.div
-                initial={{ opacity: 0, y: -12, scale: 0.94 }}
+                initial={{ opacity: 0, y: -44, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.94 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -44, scale: 0.92 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <UniversalNavigationIndicator />
               </motion.div>

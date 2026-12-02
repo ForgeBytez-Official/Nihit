@@ -11,6 +11,7 @@ import About from '../../../pages/About/About'
 import ContactUs from '../../../pages/ContactUs/ContactUs'
 import Terms from '../../../pages/Terms/Terms'
 import Privacy from '../../../pages/Privacy/Privacy'
+import License from '../../../pages/License/License'
 import NotFound from '../../../pages/NotFound/NotFound'
 import './Layout.css'
 
@@ -36,6 +37,7 @@ export function Layout() {
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/license" element={<License />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
