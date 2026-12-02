@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import './Forgebytez.css'
 
 export const FORGEBYTEZ_INFO = {
