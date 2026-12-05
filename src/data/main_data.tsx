@@ -9,9 +9,7 @@ export const SITE_INFO = {
 } as const
 
 export const CONTACT_INFO = {
-  email: 'contact@nihit.org',
-  submissionsEmail: 'submissions@nihit.org',
-  supportEmail: 'support@nihit.org',
+  email: 'forgebytez.official+nihit@gmail.com',
   contactPath: '/contact',
 } as const
 

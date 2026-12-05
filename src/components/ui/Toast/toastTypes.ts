@@ -6,6 +6,7 @@ export interface ToastItem {
   message?: string
   urgency?: ToastUrgency
   durationMs?: number
+  count?: number
   action?: {
     label: string
     onClick: () => void

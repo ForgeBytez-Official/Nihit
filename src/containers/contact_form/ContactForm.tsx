@@ -1,193 +1,176 @@
 import { useState } from 'react'
-import { 
-  Mail, 
-  Send, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
-  FileUp, 
-  ShieldAlert
+import {
+  Mail,
+  MapPin,
+  Clock,
+  FileUp,
+  Copy,
+  Check,
+  ArrowUpRight,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { CONTACT_INFO, SITE_INFO } from '../../data/main_data'
+import { FORGEBYTEZ_INFO } from '../../components/forgebytez/Forgebytez'
+import { useToast } from '../../components/ui/Toast'
 import './ContactForm.css'
 
 export function ContactForm() {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    subject: 'Submit a paper',
-    message: '',
-  })
-  const [submitted, setSubmitted] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const { addToast } = useToast()
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (formState.name && formState.email && formState.message) {
-      setSubmitted(true)
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.email)
+      setCopied(true)
+      addToast({
+        title: 'Email copied',
+        message: CONTACT_INFO.email,
+        urgency: 'success',
+      })
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      addToast({
+        title: 'Could not copy email',
+        urgency: 'warning',
+      })
     }
   }
 
   return (
-    <section className="contact">
-      <div className="contact__inner">
-        {/* Left — intro & info cards */}
-        <div className="contact__intro">
-          <span className="contact__eyebrow">Direct Outreach</span>
-          <h2 className="contact__title">Get in touch with our curators</h2>
-          <p className="contact__description">
-            The nihit archive is operated by researchers and open-science advocates under <strong>forgebytez</strong>. 
-            We are committed to rapid editorial assessment and technical support.
-          </p>
+    <section
+      className="contact"
+      style={{
+        padding: '1.75rem',
+        borderRadius: 'var(--radius-lg)',
+        border: '1px solid var(--border-default)',
+        background: 'color-mix(in srgb, var(--bg-surface) 82%, transparent)',
+        backdropFilter: 'blur(20px)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1.35rem',
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <span className="contact__eyebrow">Direct Outreach</span>
+        <h2 className="contact__title" style={{ fontSize: 'clamp(1.3rem, 2vw, 1.6rem)', margin: 0 }}>
+          Reach the {SITE_INFO.name} team
+        </h2>
+        <p className="contact__description" style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6 }}>
+          Use our single official email below for paper submissions, institutional indexing, errata, or studio inquiries.
+        </p>
+      </div>
 
-          <ul className="contact__details">
-            <li className="contact__detail">
-              <span className="contact__detail-icon" aria-hidden>
-                <Mail size={18} />
-              </span>
-              <div>
-                <span className="contact__detail-label">Direct Email</span>
-                <a href="mailto:hello@niheet.dev" className="contact__detail-value">
-                  hello@niheet.dev
-                </a>
-              </div>
-            </li>
-            <li className="contact__detail">
-              <span className="contact__detail-icon" aria-hidden>
-                <MapPin size={18} />
-              </span>
-              <div>
-                <span className="contact__detail-label">Studio & Secretariat</span>
-                <span className="contact__detail-value">forgebytez · Chittagong / Dhaka</span>
-              </div>
-            </li>
-            <li className="contact__detail">
-              <span className="contact__detail-icon" aria-hidden>
-                <Clock size={18} />
-              </span>
-              <div>
-                <span className="contact__detail-label">Average Response</span>
-                <span className="contact__detail-value">Within 24 to 48 business hours</span>
-              </div>
-            </li>
-          </ul>
-
-          <div className="contact__highlights">
-            <div className="contact__highlight-item">
-              <FileUp size={16} className="text-[var(--color-accent-1)]" />
-              <span>Paper submissions reviewed within 5 days</span>
-            </div>
-            <div className="contact__highlight-item">
-              <ShieldAlert size={16} className="text-[var(--color-accent-2)]" />
-              <span>Prompt errata and correction handling</span>
-            </div>
+      {/* Primary Email Card */}
+      <div
+        style={{
+          padding: '1.1rem 1.2rem',
+          borderRadius: 'var(--radius-md)',
+          border: '1px solid color-mix(in srgb, var(--color-accent-1) 28%, var(--border-default))',
+          background: 'color-mix(in srgb, var(--color-accent-1) 5%, var(--bg-surface-elevated))',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.85rem',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+          <span className="contact__detail-icon" aria-hidden style={{ flexShrink: 0 }}>
+            <Mail size={17} />
+          </span>
+          <div style={{ minWidth: 0 }}>
+            <span className="contact__detail-label" style={{ display: 'block' }}>
+              Official Email
+            </span>
+            <span
+              style={{
+                display: 'block',
+                fontFamily: 'var(--font-subtitle)',
+                fontWeight: 600,
+                fontSize: '0.9rem',
+                color: 'var(--text-primary)',
+                wordBreak: 'break-all',
+              }}
+            >
+              {CONTACT_INFO.email}
+            </span>
           </div>
         </div>
 
-        {/* Right — interactive form */}
-        <div className="contact__form-container">
-          {submitted ? (
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="contact__success"
-            >
-              <div className="contact__success-icon">
-                <CheckCircle2 size={36} className="text-[var(--color-accent-2)]" />
-              </div>
-              <h3>Message Received</h3>
-              <p>
-                Thank you, <strong>{formState.name}</strong>. Our editorial team will review your inquiry regarding "{formState.subject}" and get back to you at <strong>{formState.email}</strong> shortly.
-              </p>
-              <button 
-                type="button" 
-                onClick={() => {
-                  setSubmitted(false)
-                  setFormState({ name: '', email: '', subject: 'Submit a paper', message: '' })
-                }}
-                className="contact__reset-btn"
-              >
-                Send another inquiry
-              </button>
-            </motion.div>
-          ) : (
-            <form className="contact__form" onSubmit={handleSubmit} noValidate>
-              <div className="contact__form-header">
-                <h3>Send a message</h3>
-                <p>Fill out the fields below and we'll route it to the right department.</p>
-              </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <a
+            href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('Inquiry — Nihit Archive')}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.45rem 0.9rem',
+              borderRadius: 'var(--radius-pill)',
+              background: 'var(--color-accent-1)',
+              color: '#FFFFFF',
+              fontFamily: 'var(--font-subtitle)',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            <span>Send Email</span>
+            <ArrowUpRight size={13} />
+          </a>
 
-              <div className="contact__field">
-                <label htmlFor="contact-name" className="contact__label">
-                  Full Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  className="contact__input"
-                  placeholder="e.g. Dr. Sadia Rahman"
-                  value={formState.name}
-                  onChange={e => setFormState(s => ({ ...s, name: e.target.value }))}
-                  required
-                />
-              </div>
-
-              <div className="contact__field">
-                <label htmlFor="contact-email" className="contact__label">
-                  Academic / Official Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  className="contact__input"
-                  placeholder="you@university.edu.bd"
-                  value={formState.email}
-                  onChange={e => setFormState(s => ({ ...s, email: e.target.value }))}
-                  required
-                />
-              </div>
-
-              <div className="contact__field">
-                <label htmlFor="contact-subject" className="contact__label">
-                  Topic / Department
-                </label>
-                <select 
-                  id="contact-subject" 
-                  className="contact__input contact__select"
-                  value={formState.subject}
-                  onChange={e => setFormState(s => ({ ...s, subject: e.target.value }))}
-                  required
-                >
-                  <option value="Submit a paper">Submit a paper for indexing</option>
-                  <option value="Report an issue">Report metadata / DOI erratum</option>
-                  <option value="Partnership / collaboration">Institutional / University Partnership</option>
-                  <option value="Press & media">Academic Press & Media</option>
-                  <option value="Other">General Inquiry</option>
-                </select>
-              </div>
-
-              <div className="contact__field">
-                <label htmlFor="contact-message" className="contact__label">
-                  Message & Paper Details
-                </label>
-                <textarea
-                  id="contact-message"
-                  className="contact__input contact__textarea"
-                  rows={5}
-                  placeholder="Provide paper title, journal link, DOI, or details about your inquiry..."
-                  value={formState.message}
-                  onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
-                  required
-                />
-              </div>
-
-              <button type="submit" className="contact__submit">
-                <Send size={16} />
-                <span>Send Message to Curators</span>
-              </button>
-            </form>
-          )}
+          <button
+            type="button"
+            onClick={handleCopy}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.45rem 0.85rem',
+              borderRadius: 'var(--radius-pill)',
+              border: '1px solid var(--border-default)',
+              background: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
+              fontFamily: 'var(--font-subtitle)',
+              fontSize: '0.78rem',
+              fontWeight: 500,
+              cursor: 'pointer',
+            }}
+          >
+            {copied ? <Check size={13} style={{ color: 'var(--color-accent-2)' }} /> : <Copy size={13} />}
+            <span>{copied ? 'Copied' : 'Copy Address'}</span>
+          </button>
         </div>
       </div>
+
+      {/* Compact Details */}
+      <ul className="contact__details" style={{ margin: 0, gap: '0.75rem' }}>
+        <li className="contact__detail">
+          <span className="contact__detail-icon" aria-hidden>
+            <MapPin size={16} />
+          </span>
+          <div>
+            <span className="contact__detail-label">Studio &amp; Location</span>
+            <span className="contact__detail-value">
+              {FORGEBYTEZ_INFO.city}, {SITE_INFO.location}
+            </span>
+          </div>
+        </li>
+        <li className="contact__detail">
+          <span className="contact__detail-icon" aria-hidden>
+            <Clock size={16} />
+          </span>
+          <div>
+            <span className="contact__detail-label">Response Time</span>
+            <span className="contact__detail-value">24 to 48 business hours</span>
+          </div>
+        </li>
+        <li className="contact__detail">
+          <span className="contact__detail-icon" aria-hidden>
+            <FileUp size={16} />
+          </span>
+          <div>
+            <span className="contact__detail-label">Paper Review</span>
+            <span className="contact__detail-value">Assessed within 5 business days</span>
+          </div>
+        </li>
+      </ul>
     </section>
   )
 }

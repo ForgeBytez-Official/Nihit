@@ -8,25 +8,21 @@ export function ContactFaq() {
 
   const faqs = [
     {
-      q: 'How can I submit my research paper or dataset to nihit?',
-      a: 'We welcome peer-reviewed publications and verified research preprints. Submit through our contact form selecting "Submit a paper for indexing", including your paper DOI, institutional affiliation, and links to the full-text PDF or repository.'
+      q: 'How can I submit a research paper to Nihit?',
+      a: 'Send an email to our official address with your paper DOI, institutional affiliation, and a link or PDF attachment of the full text. Our curatorial team reviews submissions within 5 business days.'
     },
     {
-      q: 'Are there any publication fees, processing charges, or paywalls?',
-      a: 'No. nihit is 100% free and open-access under the Creative Commons CC BY 4.0 license. We do not charge reading fees, article processing charges (APCs), or platform subscription fees.'
+      q: 'Are there any reading fees, APCs, or paywalls?',
+      a: 'No. Nihit is 100% free and open-access with zero paywalls, article processing charges (APCs), or subscription requirements.'
     },
     {
-      q: 'What is forgebytez and how is it connected to nihit?',
-      a: 'nihit is designed and engineered by forgebytez, a digital technology studio based in Chittagong, Bangladesh (forgebytez.pages.dev). The studio develops public software and open-access scholarly tools.'
+      q: 'How does licensing work for papers and the platform?',
+      a: 'Individual research papers remain under their original author or source license, platform metadata is under CC BY 4.0, and the Nihit archive software is open-source under the MIT License.'
     },
     {
-      q: 'Can university departments partner to index their journals?',
-      a: 'Yes. We actively collaborate with academic faculties, library systems, and journal editorial boards in Bangladesh to index historical back-catalogs and current volumes.'
+      q: 'How do I cite a paper from the Nihit library?',
+      a: 'Every paper page includes built-in one-click APA and BibTeX citation tools along with verified DOI links and author affiliations.'
     },
-    {
-      q: 'How are DOI links and metadata accuracy verified?',
-      a: 'Our curatorial team cross-checks all Crossref and publisher DOIs, extracts standardized author affiliations, and validates bibliographic citations before inclusion in the library.'
-    }
   ]
 
   return (
@@ -42,8 +38,8 @@ export function ContactFaq() {
           const isOpen = activeFaq === index
           return (
             <div key={index} className={`contact-faq-item ${isOpen ? 'open' : ''}`}>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="contact-faq-question"
                 onClick={() => setActiveFaq(isOpen ? null : index)}
               >

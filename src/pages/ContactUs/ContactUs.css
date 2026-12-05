@@ -63,3 +63,17 @@
     line-height: 1.6;
   }
 }
+
+.contact-split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .contact-split-layout {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2.5rem;
+  }
+}

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Compact Minimalist Pill Toast System
-   Sliding directly from beneath the bottom-center SearchBar to bottom-right
+   Minimalist In-Theme Pill Toast System
+   Emerges smoothly from beneath the SearchBar, pauses on hover, exits right
    ========================================================================== */
 
 .toast-viewport {
@@ -8,59 +8,61 @@
   bottom: 1.5rem;
   right: 1.75rem;
   z-index: 997;
-  /* Underneath searchbar (998) so it spawns from behind searchbar */
   display: flex;
   flex-direction: column-reverse;
-  /* New toasts stack neatly */
   gap: 0.5rem;
   pointer-events: none;
 }
 
-/* Individual Pill/Rounded Toast Item */
 .toast-item {
   pointer-events: auto;
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--border-default) 90%, rgba(255, 255, 255, 0.5));
   box-shadow:
-    0 14px 34px -6px rgba(42, 35, 32, 0.16),
-    0 3px 10px rgba(42, 35, 32, 0.08);
+    0 12px 30px -8px rgba(42, 35, 32, 0.14),
+    0 2px 8px rgba(42, 35, 32, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
   font-family: var(--font-subtitle);
-  position: relative;
-  backdrop-filter: blur(28px) saturate(210%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   width: max-content;
-  max-width: min(440px, calc(100vw - 3.5rem));
+  max-width: min(420px, calc(100vw - 3.5rem));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
 }
 
-/* Sizing without subtitle: Exactly matches SearchBar height (44px) */
+.toast-item:active {
+  cursor: grabbing;
+}
+
 .toast-item--compact {
   height: 44px;
-  padding: 0 0.85rem 0 0.55rem;
+  padding: 0 0.7rem 0 0.48rem;
 }
 
-/* Sizing with subtitle: slightly taller (52px) */
 .toast-item--expanded {
-  min-height: 52px;
-  padding: 0.45rem 0.95rem 0.45rem 0.65rem;
+  min-height: 50px;
+  padding: 0.45rem 0.75rem 0.45rem 0.52rem;
 }
 
-/* Icon Bubble: Circular container with soft inner glow */
 .toast-item__icon-bubble {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
-/* Text Content Area */
 .toast-item__content {
   display: flex;
   flex-direction: column;
@@ -73,18 +75,40 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.25;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
 .toast-item__message {
-  font-size: 0.5rem;
+  font-size: 0.72rem;
   font-weight: 450;
-  line-height: 1.35;
-  opacity: 0.92;
+  line-height: 1.3;
+  color: var(--text-muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
 }
 
-/* Dismiss Close Button */
+.toast-item__action {
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--bg-surface-elevated) 80%, transparent);
+  color: var(--color-accent-1);
+  font-family: var(--font-subtitle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toast-item__action:hover {
+  border-color: var(--color-accent-1);
+  background: color-mix(in srgb, var(--color-accent-1) 12%, transparent);
+}
+
 .toast-item__close {
   display: flex;
   align-items: center;
@@ -95,102 +119,136 @@
   padding: 0.25rem;
   border-radius: 50%;
   flex-shrink: 0;
-  margin-left: 0.15rem;
-  opacity: 0.65;
-  transition: opacity 0.2s ease, background 0.2s ease;
-  color: inherit;
+  color: var(--text-muted);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .toast-item__close:hover {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--border-default) 50%, transparent);
 }
 
-/* ==============================================================
-   CURATED HARMONIOUS COLOR STYLES
-   ============================================================== */
-
-/* 1. Mode Switch: Terracotta / Rust gradient pill */
-.toast-item--mode {
-  background: linear-gradient(135deg, #B35435 0%, #A04426 100%);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow:
-    0 14px 34px -4px rgba(179, 84, 53, 0.38),
-    0 4px 14px rgba(0, 0, 0, 0.1);
+/* Rounded perimeter progress ring */
+.toast-item__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
 }
 
+.toast-item__ring-rect {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  animation: toastRingProgress linear forwards;
+  opacity: 0.65;
+}
+
+.toast-item--paused .toast-item__ring-rect {
+  animation-play-state: paused;
+}
+
+@keyframes toastRingProgress {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Urgency Accents (Minimal Icon + Ring Tint) */
 .toast-item--mode .toast-item__icon-bubble {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+  background: color-mix(in srgb, var(--color-accent-1) 14%, transparent);
+  color: var(--color-accent-1);
 }
-
-/* 2. Success: Sage / Forest Green gradient pill */
-.toast-item--success {
-  background: linear-gradient(135deg, #4A6B52 0%, #3B5742 100%);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow:
-    0 14px 34px -4px rgba(74, 107, 82, 0.35),
-    0 4px 14px rgba(0, 0, 0, 0.1);
+.toast-item--mode .toast-item__ring-rect {
+  stroke: var(--color-accent-1);
 }
 
 .toast-item--success .toast-item__icon-bubble {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+  background: color-mix(in srgb, var(--color-accent-2) 15%, transparent);
+  color: var(--color-accent-2);
 }
-
-/* 3. Warning: Warm Sand & Amber Ochre pill */
-.toast-item--warning {
-  background: linear-gradient(135deg, #D4A373 0%, #C38E5A 100%);
-  color: #2A2320;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 14px 34px -4px rgba(212, 163, 115, 0.38),
-    0 4px 14px rgba(0, 0, 0, 0.08);
+.toast-item--success .toast-item__ring-rect {
+  stroke: var(--color-accent-2);
 }
 
 .toast-item--warning .toast-item__icon-bubble {
-  background: rgba(255, 255, 255, 0.4);
-  color: #2A2320;
+  background: rgba(212, 163, 115, 0.22);
+  color: #a4682a;
 }
-
-/* 4. Urgent / Error: Deep Crimson Terracotta pill */
-.toast-item--urgent {
-  background: linear-gradient(135deg, #A83626 0%, #882214 100%);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow:
-    0 14px 34px -4px rgba(168, 54, 38, 0.4),
-    0 4px 14px rgba(0, 0, 0, 0.12);
+.toast-item--warning .toast-item__ring-rect {
+  stroke: #c38e5a;
 }
 
 .toast-item--urgent .toast-item__icon-bubble {
-  background: rgba(255, 255, 255, 0.24);
-  color: #FFFFFF;
+  background: rgba(168, 54, 38, 0.14);
+  color: #a83626;
 }
-
-/* 5. Info: Clean warm dark charcoal pill */
-.toast-item--info {
-  background: linear-gradient(135deg, #2A2320 0%, #1F1917 100%);
-  color: #F8F5F0;
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow:
-    0 14px 34px -4px rgba(42, 35, 32, 0.3),
-    0 4px 14px rgba(0, 0, 0, 0.1);
+.toast-item--urgent .toast-item__ring-rect {
+  stroke: #a83626;
 }
 
 .toast-item--info .toast-item__icon-bubble {
-  background: rgba(255, 255, 255, 0.14);
-  color: #F8F5F0;
+  background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+  color: var(--text-primary);
+}
+.toast-item--info .toast-item__ring-rect {
+  stroke: var(--text-muted);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .toast-viewport {
-    bottom: 4.8rem;
-    /* Above mobile search bar */
-    right: 1rem;
-    left: 1rem;
+    bottom: 4.65rem;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     align-items: center;
+    transition: bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  body:has(.searchbar-wrapper--scrolled-down:not(.searchbar-wrapper--focused)) .toast-viewport {
+    bottom: 1.25rem;
+  }
+
+  .toast-item {
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+/* Left sub-component badge (2x, 3x, etc.) sliding out from under the toast */
+.toast-item {
+  overflow: visible;
+}
+
+.toast-item__sub-badge {
+  position: absolute;
+  right: calc(100% + 0.45rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.75rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-default) 90%, rgba(255, 255, 255, 0.5));
+  color: var(--color-accent-1);
+  font-family: var(--font-subtitle);
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -4px rgba(42, 35, 32, 0.14);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  pointer-events: none;
 }
