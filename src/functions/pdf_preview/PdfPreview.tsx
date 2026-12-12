@@ -69,7 +69,7 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
         <span>{isOpen ? 'Hide PDF' : 'PDF Preview'}</span>
       </button>
 
-      <div className="pdf-preview-sidebar__card">
+      <div className="pdf-preview-sidebar__card" data-lenis-prevent>
         {/* Header */}
         <div className="pdf-preview-sidebar__header">
           {/* Mobile Accordion Toggle */}

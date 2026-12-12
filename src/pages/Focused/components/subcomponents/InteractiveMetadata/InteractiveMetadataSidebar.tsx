@@ -11,6 +11,12 @@ import {
   Hash,
   Clock,
   Sparkles,
+  Sprout,
+  Fish,
+  Leaf,
+  FlaskConical,
+  Microscope,
+  BookOpen,
 } from 'lucide-react'
 import type { Paper } from '../../../../../lib/paperTypes'
 import { FormattedAuthorName } from '../../../../../components/ui/AuthorMark/AuthorMark'
@@ -38,22 +44,37 @@ export const InteractiveMetadataSidebar: React.FC<InteractiveMetadataSidebarProp
 
       <div className="interactive-meta-list">
         {/* Genre / Subject */}
-        {paper.genre && (
-          <div className="interactive-meta-row">
-            <span className="interactive-meta-row__label">
-              <Tag size={12} />
-              <span>Genre</span>
-            </span>
-            <Link
-              to={`/library?genre=${encodeURIComponent(paper.genre)}`}
-              className="interactive-pill interactive-pill--genre"
-              title={`Explore all papers in ${paper.genre}`}
-            >
-              <span>{paper.genre}</span>
-              <ExternalLink size={11} className="pill-arrow" />
-            </Link>
-          </div>
-        )}
+        {paper.genre && (() => {
+          const g = paper.genre.toLowerCase()
+          const GenreIcon = g.includes('agri')
+            ? Sprout
+            : g.includes('aqua') || g.includes('fish')
+              ? Fish
+              : g.includes('bio') || g.includes('eco')
+                ? Leaf
+                : g.includes('chem')
+                  ? FlaskConical
+                  : g.includes('med') || g.includes('micro')
+                    ? Microscope
+                    : BookOpen
+          return (
+            <div className="interactive-meta-row">
+              <span className="interactive-meta-row__label">
+                <Tag size={12} />
+                <span>Genre</span>
+              </span>
+              <Link
+                to={`/library?genre=${encodeURIComponent(paper.genre)}`}
+                className="interactive-pill interactive-pill--genre"
+                title={`Explore all papers in ${paper.genre}`}
+              >
+                <GenreIcon size={13} strokeWidth={1.6} />
+                <span>{paper.genre}</span>
+                <ExternalLink size={11} className="pill-arrow" />
+              </Link>
+            </div>
+          )
+        })()}
 
         {/* Authors */}
         {paper.authors && paper.authors.length > 0 && (

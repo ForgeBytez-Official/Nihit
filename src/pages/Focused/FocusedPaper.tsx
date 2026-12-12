@@ -296,11 +296,34 @@ export default function FocusedPaper() {
     }
   }
 
+  const copyTextSafe = async (text: string) => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text)
+        return
+      } catch {
+        // Fall through to execCommand fallback
+      }
+    }
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.left = '-9999px'
+    document.body.appendChild(textarea)
+    textarea.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(textarea)
+    if (!ok) {
+      throw new Error('Copy failed')
+    }
+  }
+
   const handleCopyCitation = async (fmt: CitationTab = activeCitationTab) => {
     const { [fmt]: text } = citationFormats(paper)
     const label = fmt === 'source' ? 'Source' : fmt.toUpperCase()
     try {
-      await navigator.clipboard.writeText(text || '')
+      await copyTextSafe(text || '')
       setCitationCopied(true)
       showNotification(`${label} citation copied to clipboard!`, 'success')
       setTimeout(() => setCitationCopied(false), 2200)
@@ -311,7 +334,7 @@ export default function FocusedPaper() {
 
   const handleCopyArbitrary = async (text: string, label: string) => {
     try {
-      await navigator.clipboard.writeText(text)
+      await copyTextSafe(text)
       showNotification(`${label} copied to clipboard!`, 'success')
     } catch {
       showNotification(`Failed to copy ${label}`, 'urgent')

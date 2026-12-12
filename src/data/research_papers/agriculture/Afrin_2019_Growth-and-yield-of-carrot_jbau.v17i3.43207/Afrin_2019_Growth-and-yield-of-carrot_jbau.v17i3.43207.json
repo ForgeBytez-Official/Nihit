@@ -1,0 +1,110 @@
+{
+    "id": "Afrin_2019_Growth-and-yield-of-carrot_jbau.v17i3.43207",
+    "genre": "agriculture",
+    "title": "Growth and yield of carrot influenced by organic and inorganic fertilizers with irrigation interval",
+    "authors": [
+        {
+            "name": "Annisha Afrin",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "M. Ashraful Islam",
+            "role": "author",
+            "corresponding": true
+        },
+        {
+            "name": "Md. Mokter Hossain",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Md. Mehedi Hasan Hafiz",
+            "role": "author",
+            "corresponding": false
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Horticulture, Bangladesh Agricultural University",
+            "location": "Mymensingh 2202, Bangladesh"
+        }
+    ],
+    "year": 2019,
+    "publishedDate": "2019-09-30",
+    "doi": "10.3329/jbau.v17i3.43207",
+    "doiCode": "10.3329/jbau.v17i3.43207",
+    "paperCode": "jbau.v17i3.43207",
+    "license": "CC BY 4.0",
+    "keywords": [
+        "Carrot",
+        "Inorganic fertilizer",
+        "Irrigation",
+        "Vermicompost"
+    ],
+    "abstract": "The experiment was carried out at the Horticulture Farm of Bangladesh Agricultural University, Mymensingh to investigate the influence of organic and inorganic fertilizers with irrigation intervals on the growth and yield of carrot during November, 2016 to March, 2017. Different days interval irrigation were applied namely no irrigation (I0), 7 days interval (I7), 15 days interval (I15) and 30 days interval (I30). Organic and inorganic fertilizers were given as treatments like control (no fertilizer) (F0), vermicompost (F1), mixed fertilizer (2/3 vermicompost + 1/3 inorganic fertilizer) (F2), inorganic fertilizer (F3) The experiment was laid out in RCBD (randomized complete block design) with three replications. Irrigation interval treatments showed significant influence on growth and yield related parameters of carrot. Plant height, other growth related parameters and yield were found significantly different considering the effect of irrigation and fertilizers treatments. Considering the effect of irrigation, the highest and the lowest plant height was obtained 45.35 cm and 39.77 cm from 7 days interval irrigation and control, respectively. The highest marketable yield (42.47 t/ha) was found from 7 days irrigation interval and it was 27.40% higher compared to control (30.83 t/ha). Mixed of organic and inorganic fertilizer (F2) gave the highest plant height (47.58 cm) and the lowest plant height (35.08 cm) was found from the control treatment. Gross yield and marketable yield per hectare were higher 21.21% and 22.03% in F2 compared to control treatment. Considering the treatment combination, irrigation at 7 days interval with mixed fertilizer (I7F2) produced the highest plant height (50.42 cm), number of leaves (11.67), diameter of root (3.90 cm), length of root (23.20 cm), fresh weight of individual root (106.20 g), gross yield (53.66 t/ha) and marketable yield (46.91 t/ha). The lowest plant height (32.75 cm), number of leaves (7.83), diameter of root (3.10 cm), length of root (13.00 cm), fresh weight of individual root (65.00 g), gross yield (32.00 t/ha) and marketable yield (26.72 t/ha) were found from the treatment combination of no irrigation with no fertilizer (I0F0). Gross yield and marketable yield per hectare were 40.37% and 43.04% higher, respectively in irrigation at 7 days interval with mixed fertilizer than other treatments combination. Irrigation interval at 7 days with mixed fertilizer had the most positive effect for the production of carrot.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Carrot (Daucus carota L.) is a short-duration root vegetable rich in carotene, thiamin, riboflavin, iron, calcium, and phosphorus, used fresh, cooked, and in preserves. In Bangladesh (2015-2016), carrot covered 1,768 ha and yielded 15,679 metric tons, with yields constrained by limited knowledge of irrigation scheduling and balanced fertilizer use.",
+                "Combining organic manures such as vermicompost with inorganic fertilizers in integrated nutrient management (INM) supports long-term soil health, lowers chemical fertilizer input and production costs, and supplies both rapid and sustained nutrients. Consistent moisture management is also critical during root enlargement because moisture fluctuations and drought or excess water after dry spells can cause small, woody, or split roots. This study evaluated irrigation intervals and organic-inorganic fertilizer combinations on carrot growth and yield."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and Methods",
+            "content": [
+                "The experiment was conducted from November 2016 to March 2017 at the Horticulture Farm of Bangladesh Agricultural University, Mymensingh (24°6'N, 90°5'E, ~19 m elevation) using Japanese carrot variety KS Koroda sown on 13 November 2016 at 20 cm x 10 cm spacing in 1 m x 1 m unit plots.",
+                "A two-factor randomized complete block design (RCBD) with three replications (16 treatments across 48 plots) tested four irrigation intervals after seedling emergence—no irrigation (I0), 7-day interval (I7), 15-day interval (I15), and 30-day interval (I30)—and four fertilizer treatments: control/no fertilizer (F0), vermicompost at 15 t/ha (F1), mixed fertilizer of 2/3 vermicompost + 1/3 inorganic fertilizer (F2), and full inorganic fertilizer at 150 kg urea, 105 kg TSP, and 175 kg MoP/ha (F3).",
+                "Plants were harvested 100 days after sowing (DAS). Plant height and leaf count were recorded at 25, 40, 55, 70, 85, and 100 DAS, and root diameter, root length, individual fresh root weight, gross yield, and marketable yield were evaluated via ANOVA (F-test) and LSD at p <= 0.05."
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results and Discussion",
+            "content": [
+                "Irrigation interval significantly (p <= 0.05) affected carrot growth and yield: at 100 DAS, the 7-day interval (I7) produced the greatest plant height (45.35 cm vs. 39.77 cm in I0) and leaf count (10.75 vs. 8.81 in I0), as well as the largest root diameter (3.75 cm), root length (21.11 cm), fresh root weight (100.05 g), gross yield (48.79 t/ha), and marketable yield (42.47 t/ha vs. 30.83 t/ha in I0).",
+                {
+                    "type": "image",
+                    "src": "./fig-1-main-effect-of-irrigation-interval-on-marketable-yield.png",
+                    "caption": "Fig.1 Main effect of irrigation interval on marketable yield."
+                },
+                {
+                    "type": "image",
+                    "src": "./fig-2-effect-of-fertilizer-on-marketable-yield.png",
+                    "caption": "Fig. 2 Effect of fertilizer on marketable yield."
+                },
+                {
+                    "type": "image",
+                    "src": "./table-1-effect-of-irrigation-interval-and-fertilizer-on-plant-height-and-number-of-leaves-plant-of-carrot.png",
+                    "caption": "Table 1. Effect of irrigation interval and fertilizer on plant height and number of leaves/plant of carrot"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-2-main-effects-of-different-irrigation-interval-and-fertilizer-on-growth-and-yield-contributing-characters-of-carrot.png",
+                    "caption": "Table 2. Main effects of different irrigation interval and fertilizer on growth and yield contributing characters of carrot"
+                },
+                "Fertilizer treatments also significantly (p <= 0.05) influenced performance, with mixed organic-inorganic fertilizer (F2) achieving the tallest plants at 100 DAS (47.58 cm vs. 35.08 cm in F0), most leaves (10.46 vs. 8.63 in F0), highest root diameter (3.71 cm), root length (19.49 cm), individual root weight (98.77 g), gross yield (49.50 t/ha vs. 39.00 t/ha in F0), and marketable yield (42.67 t/ha vs. 33.27 t/ha in F0).",
+                "Across combined treatments, irrigation every 7 days with mixed fertilizer (I7F2) gave the highest values for plant height at 100 DAS (50.42 cm), leaves per plant (11.67), root diameter (3.90 cm), root length (23.20 cm), individual root fresh weight (106.20 g), gross yield (53.66 t/ha), and marketable yield (46.91 t/ha), whereas I0F0 produced the lowest across all traits (e.g., 32.75 cm height, 7.83 leaves, 3.10 cm diameter, 13.00 cm length, 65.00 g root weight, 32.00 t/ha gross yield, and 26.72 t/ha marketable yield).",
+                {
+                    "type": "image",
+                    "src": "./table-3-combined-effect-of-different-irrigation-interval-and-fertilizer-on-plant-height-and-number-of-leaves-plant-of-carrot-at-different-days-after-sowing-das.png",
+                    "caption": "Table 3. Combined effect of different irrigation interval and fertilizer on plant height and number of leaves/plant of carrot at different days after sowing (DAS)"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-4-combined-effect-of-different-irrigation-interval-and-fertilizer-on-growth-and-yield-contributing-characters-of-carrot.png",
+                    "caption": "Table 4. Combined effect of different irrigation interval and fertilizer on growth and yield contributing characters of carrot"
+                }
+            ]
+        }
+    ],
+    "pdf": "paper.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Afrin, A., Islam, M. A., Hossain, M. M., & Hafiz, M. M. H. (2019). Growth and yield of carrot influenced by organic and inorganic fertilizers with irrigation interval. Journal of Bangladesh Agricultural University, 17(3), 338-343. https://doi.org/10.3329/jbau.v17i3.43207"
+    }
+}

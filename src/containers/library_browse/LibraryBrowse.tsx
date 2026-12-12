@@ -7,7 +7,6 @@ import { PaperCard } from '../../components/ui/PaperCard/PaperCard'
 import { ScrollSection } from '../../lib/ScrollSection'
 import {
   Filter,
-  X,
   Layers,
   Calendar,
   Building2,
@@ -15,6 +14,12 @@ import {
   SlidersHorizontal,
   ChevronDown,
   ChevronUp,
+  Sprout,
+  Fish,
+  Microscope,
+  FlaskConical,
+  Leaf,
+  BookOpen,
 } from 'lucide-react'
 import './LibraryBrowse.css'
 
@@ -25,11 +30,16 @@ export function LibraryBrowse() {
   )
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
-  // Pagination / Expansion toggles for each filter section (Max 10 initially)
+  // Pagination / Expansion toggles for each filter section
   const [showAllGenres, setShowAllGenres] = useState(false)
-  const [showAllYears, setShowAllYears] = useState(false)
   const [showAllInstitutions, setShowAllInstitutions] = useState(false)
   const [showAllKeywords, setShowAllKeywords] = useState(false)
+
+  // Publication Year Range Slider (2000 - 2026), double-click to toggle single-year mode
+  const MIN_YEAR = 2000
+  const MAX_YEAR = 2026
+  const [yearRange, setYearRange] = useState<[number, number]>([MIN_YEAR, MAX_YEAR])
+  const [singleYearMode, setSingleYearMode] = useState(false)
 
   const allPapers = useMemo(() => getAllPapers(), [])
   const genres = useMemo(() => getGenres(), [])
@@ -48,6 +58,11 @@ export function LibraryBrowse() {
   const keywordQ = useMemo(() => getParam('keyword'), [getParam])
   const institutionQ = useMemo(() => getParam('institution'), [getParam])
 
+  const isYearFiltered = singleYearMode || yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR
+  const yearFilterCount = singleYearMode
+    ? 1
+    : (yearRange[0] > MIN_YEAR ? 1 : 0) + (yearRange[1] < MAX_YEAR ? 1 : 0)
+
   // Filtered dataset
   const filteredPapers = useMemo(() => {
     let list = allPapers
@@ -55,7 +70,13 @@ export function LibraryBrowse() {
       const lowerG = genreQ.map(g => g.toLowerCase())
       list = list.filter(p => lowerG.includes(p.genre.toLowerCase()))
     }
-    if (yearQ.length) {
+    if (isYearFiltered) {
+      if (singleYearMode) {
+        list = list.filter(p => p.year === yearRange[0])
+      } else {
+        list = list.filter(p => p.year >= yearRange[0] && p.year <= yearRange[1])
+      }
+    } else if (yearQ.length) {
       list = list.filter(p => yearQ.includes(String(p.year)))
     }
     if (keywordQ.length) {
@@ -67,25 +88,47 @@ export function LibraryBrowse() {
       list = list.filter(p => p.institutions.some(i => lowerI.includes(i.name.toLowerCase())))
     }
     return list
-  }, [allPapers, genreQ, yearQ, keywordQ, institutionQ])
+  }, [allPapers, genreQ, yearQ, keywordQ, institutionQ, isYearFiltered, singleYearMode, yearRange])
 
-  // Distinct Filter Options
-  const years = useMemo(
-    () => Array.from(new Set(allPapers.map(p => p.year))).sort((a, b) => b - a),
-    [allPapers],
-  )
+  // Distinct Filter Options (sorted by paper count descending)
+  const institutions = useMemo(() => {
+    const counts = new Map<string, number>()
+    allPapers.forEach(p => {
+      p.institutions.forEach(i => {
+        counts.set(i.name, (counts.get(i.name) || 0) + 1)
+      })
+    })
+    return Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0))
+  }, [allPapers])
 
-  const institutions = useMemo(
-    () => Array.from(new Set(allPapers.flatMap(p => p.institutions.map(i => i.name)))).sort(),
-    [allPapers],
-  )
+  const allKeywords = useMemo(() => {
+    const counts = new Map<string, number>()
+    allPapers.forEach(p => {
+      p.keywords.forEach(k => {
+        counts.set(k, (counts.get(k) || 0) + 1)
+      })
+    })
+    return Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0))
+  }, [allPapers])
 
-  const allKeywords = useMemo(
-    () => Array.from(new Set(allPapers.flatMap(p => p.keywords))).sort((a, b) =>
-      a.localeCompare(b),
-    ),
-    [allPapers],
-  )
+  const [keywordSearch, setKeywordSearch] = useState('')
+  const [openSubbadge, setOpenSubbadge] = useState<'genre' | 'year' | 'institution' | 'keyword' | null>(null)
+  const [subbadgesRetracted, setSubbadgesRetracted] = useState(false)
+
+  const handleToggleSidebar = () => {
+    if (!sidebarHidden) {
+      setOpenSubbadge(null)
+      setSubbadgesRetracted(true)
+      window.setTimeout(() => {
+        setSidebarHidden(true)
+      }, 180)
+    } else {
+      setSidebarHidden(false)
+      window.setTimeout(() => {
+        setSubbadgesRetracted(false)
+      }, 220)
+    }
+  }
 
   const activeFilterCount = genreQ.length + yearQ.length + keywordQ.length + institutionQ.length
 
@@ -132,10 +175,40 @@ export function LibraryBrowse() {
   }, [filteredPapers, genreQ, genres])
 
   // Truncation limits (max 10 by default)
-  const visibleGenres = showAllGenres ? genres : genres.slice(0, 10)
-  const visibleYears = showAllYears ? years : years.slice(0, 10)
-  const visibleInstitutions = showAllInstitutions ? institutions : institutions.slice(0, 10)
-  const visibleKeywords = showAllKeywords ? allKeywords : allKeywords.slice(0, 10)
+  // Sort genres by paper count descending so the top row shows the most-populated genres
+  const sortedGenres = useMemo(() => {
+    return [...genres].sort((a, b) => {
+      const countA = allPapers.filter(p => p.genre.toLowerCase() === a.toLowerCase()).length
+      const countB = allPapers.filter(p => p.genre.toLowerCase() === b.toLowerCase()).length
+      return countB - countA
+    })
+  }, [genres, allPapers])
+
+  const getGenreIcon = (genreName: string) => {
+    const g = genreName.toLowerCase()
+    if (g.includes('agri')) return Sprout
+    if (g.includes('aqua') || g.includes('fish')) return Fish
+    if (g.includes('bio') || g.includes('eco')) return Leaf
+    if (g.includes('chem')) return FlaskConical
+    if (g.includes('med') || g.includes('micro')) return Microscope
+    return BookOpen
+  }
+
+  const truncateWords = (text: string, maxWords = 3) => {
+    const words = text.trim().split(/\s+/)
+    if (words.length <= maxWords) return text
+    return `${words.slice(0, maxWords).join(' ')}...`
+  }
+
+  const topRowGenres = sortedGenres.slice(0, 3)
+  const extraGenres = sortedGenres.slice(3)
+  const visibleInstitutions = showAllInstitutions ? institutions : institutions.slice(0, 5)
+  const filteredKeywords = useMemo(() => {
+    const q = keywordSearch.trim().toLowerCase()
+    if (!q) return allKeywords
+    return allKeywords.filter(k => k.toLowerCase().includes(q))
+  }, [allKeywords, keywordSearch])
+  const visibleKeywords = showAllKeywords || keywordSearch.trim() ? filteredKeywords : filteredKeywords.slice(0, 8)
 
   return (
     <div className={`library-page ${sidebarHidden ? 'library-page--sidebar-hidden' : ''}`}>
@@ -174,7 +247,7 @@ export function LibraryBrowse() {
             {/* Outset toggle button sticking to the right edge of the sidebar */}
             <button
               type="button"
-              onClick={() => setSidebarHidden(v => !v)}
+              onClick={handleToggleSidebar}
               className="library-sidebar__toggle-tab"
               title={sidebarHidden ? 'Show Filter Sidebar' : 'Hide Filter Sidebar'}
               aria-label={sidebarHidden ? 'Show Filter Sidebar' : 'Hide Filter Sidebar'}
@@ -221,204 +294,521 @@ export function LibraryBrowse() {
                 )}
               </div>
 
-              {/* Active Filter Pills Strip */}
-              <AnimatePresence>
-                {activeFilterCount > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="library-sidebar__active-pills"
-                  >
-                    {genreQ.map(g => (
-                      <span key={`active-genre-${g}`} className="library-active-pill" onClick={() => toggleFilter('genre', g)}>
-                        <span>{g}</span>
-                        <X size={11} />
-                      </span>
-                    ))}
-                    {yearQ.map(y => (
-                      <span key={`active-year-${y}`} className="library-active-pill" onClick={() => toggleFilter('year', y)}>
-                        <span>{y}</span>
-                        <X size={11} />
-                      </span>
-                    ))}
-                    {institutionQ.map(i => (
-                      <span key={`active-inst-${i}`} className="library-active-pill" title={i} onClick={() => toggleFilter('institution', i)}>
-                        <span className="library-active-pill__text">{i}</span>
-                        <X size={11} />
-                      </span>
-                    ))}
-                    {keywordQ.map(k => (
-                      <span key={`active-kw-${k}`} className="library-active-pill" onClick={() => toggleFilter('keyword', k)}>
-                        <span>{k}</span>
-                        <X size={11} />
-                      </span>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
               {/* Collapsible Filter Groups (open by default on desktop, toggleable on mobile) */}
               <div
                 id="library-sidebar-body"
                 className={`library-sidebar__body ${mobileFiltersOpen ? 'library-sidebar__body--open' : ''}`}
               >
 
-              {/* Filter Group: Research Genre (Max 10 + View More) */}
-              <div className="library-filter-group">
-                <div className="library-filter-group__header">
-                  <Layers size={13} className="text-[var(--color-accent-1)]" />
-                  <span>Research Genres</span>
-                  <span className="library-filter-group__total">({genres.length})</span>
-                </div>
-                <div className="library-filter-options">
-                  {visibleGenres.map(g => {
-                    const active = genreQ.some(val => val.toLowerCase() === g.toLowerCase())
-                    return (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => toggleFilter('genre', g)}
-                        className={`library-filter-option ${active ? 'active' : ''}`}
+                {/* Filter Group: Research Genre (2-per-row wide tiles, top row by count + expandable) */}
+                <div className="library-filter-group">
+                  <AnimatePresence>
+                    {!subbadgesRetracted && genreQ.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 16, scale: 0.9 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="library-filter-group__subbadge"
                       >
-                        <span className="library-filter-option__name">{g}</span>
-                        <span className="library-filter-option__count">
-                          {allPapers.filter(p => p.genre.toLowerCase() === g.toLowerCase()).length}
+                        <button
+                          type="button"
+                          onClick={() => setOpenSubbadge(prev => (prev === 'genre' ? null : 'genre'))}
+                          className={`library-filter-group__subbadge-pill ${openSubbadge === 'genre' ? 'library-filter-group__subbadge-pill--open' : ''}`}
+                          aria-expanded={openSubbadge === 'genre'}
+                          title="Toggle active genre filters"
+                        >
+                          <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                              key={genreQ.length}
+                              initial={{ opacity: 0, y: -4, scale: 0.85 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 4, scale: 0.85 }}
+                              transition={{ duration: 0.16 }}
+                              style={{ display: 'inline-block' }}
+                            >
+                              {genreQ.length}x
+                            </motion.span>
+                          </AnimatePresence>
+                        </button>
+                        <AnimatePresence>
+                          {openSubbadge === 'genre' && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+                              transition={{ duration: 0.18 }}
+                              className="library-filter-group__subbadge-list"
+                            >
+                              {genreQ.map((g, idx) => (
+                                <motion.span
+                                  key={`sub-genre-${g}`}
+                                  initial={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                                  exit={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  transition={{ duration: 0.18, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
+                                  className="library-active-pill"
+                                  title={g}
+                                  onClick={() => toggleFilter('genre', g)}
+                                >
+                                  <span className="library-active-pill__text">{truncateWords(g)}</span>
+                                </motion.span>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div className="library-filter-group__header">
+                    <Layers size={13} className="text-[var(--color-accent-1)]" />
+                    <span>Research Genres</span>
+                    <span className="library-filter-group__total">({sortedGenres.length})</span>
+                  </div>
+                  <div className="library-genre-grid">
+                    {topRowGenres.map(g => {
+                      const active = genreQ.some(val => val.toLowerCase() === g.toLowerCase())
+                      const count = allPapers.filter(p => p.genre.toLowerCase() === g.toLowerCase()).length
+                      const Icon = getGenreIcon(g)
+                      return (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => toggleFilter('genre', g)}
+                          className={`library-genre-tile ${active ? 'active' : ''}`}
+                          title={`${g} (${count})`}
+                        >
+                          <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />
+                          <span className="library-genre-tile__meta">
+                            <span className="library-genre-tile__name">{g}</span>
+                            <span className="library-genre-tile__count">
+                              {count} {count === 1 ? 'paper' : 'papers'}
+                            </span>
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  <AnimatePresence initial={false}>
+                    {showAllGenres && extraGenres.length > 0 && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ overflow: 'hidden' }}
+                      >
+                        <div className="library-genre-grid" style={{ marginTop: '0.45rem' }}>
+                          {extraGenres.map(g => {
+                            const active = genreQ.some(val => val.toLowerCase() === g.toLowerCase())
+                            const count = allPapers.filter(p => p.genre.toLowerCase() === g.toLowerCase()).length
+                            const Icon = getGenreIcon(g)
+                            return (
+                              <button
+                                key={g}
+                                type="button"
+                                onClick={() => toggleFilter('genre', g)}
+                                className={`library-genre-tile ${active ? 'active' : ''}`}
+                                title={`${g} (${count})`}
+                              >
+                                <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />
+                                <span className="library-genre-tile__meta">
+                                  <span className="library-genre-tile__name">{g}</span>
+                                  <span className="library-genre-tile__count">
+                                    {count} {count === 1 ? 'paper' : 'papers'}
+                                  </span>
+                                </span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {extraGenres.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllGenres(v => !v)}
+                      className="library-filter-group__view-more-btn"
+                    >
+                      {showAllGenres ? (
+                        <><span>Hide Genres</span><ChevronUp size={12} /></>
+                      ) : (
+                        <><span>Show All ({extraGenres.length} more)</span><ChevronDown size={12} /></>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Filter Group: Publication Year (2000-2026 Dual/Single Range Slider) */}
+                <div className="library-filter-group">
+                  <AnimatePresence>
+                    {!subbadgesRetracted && isYearFiltered && (
+                      <motion.div
+                        initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 16, scale: 0.9 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="library-filter-group__subbadge"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenSubbadge(prev => (prev === 'year' ? null : 'year'))}
+                          className={`library-filter-group__subbadge-pill ${openSubbadge === 'year' ? 'library-filter-group__subbadge-pill--open' : ''}`}
+                          aria-expanded={openSubbadge === 'year'}
+                          title="Toggle active year filter"
+                        >
+                          <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                              key={yearFilterCount}
+                              initial={{ opacity: 0, y: -4, scale: 0.85 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 4, scale: 0.85 }}
+                              transition={{ duration: 0.16 }}
+                              style={{ display: 'inline-block' }}
+                            >
+                              {yearFilterCount}x
+                            </motion.span>
+                          </AnimatePresence>
+                        </button>
+                        <AnimatePresence>
+                          {openSubbadge === 'year' && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+                              transition={{ duration: 0.18 }}
+                              className="library-filter-group__subbadge-list"
+                            >
+                              <span
+                                className="library-active-pill"
+                                onClick={() => {
+                                  setSingleYearMode(false)
+                                  setYearRange([MIN_YEAR, MAX_YEAR])
+                                  setOpenSubbadge(null)
+                                }}
+                              >
+                                <span>{singleYearMode ? yearRange[0] : `${yearRange[0]}–${yearRange[1]}`}</span>
+                              </span>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div className="library-filter-group__header">
+                    <Calendar size={13} className="text-[var(--color-accent-2)]" />
+                    <span>Publication Year</span>
+                    <span className="library-filter-group__total">
+                      {singleYearMode ? yearRange[0] : `${yearRange[0]}–${yearRange[1]}`}
+                    </span>
+                  </div>
+
+                  <div
+                    className={`library-year-slider ${singleYearMode ? 'library-year-slider--single' : ''}`}
+                    onDoubleClick={() => {
+                      setSingleYearMode(prev => {
+                        const next = !prev
+                        if (next) {
+                          const mid = Math.round((yearRange[0] + yearRange[1]) / 2)
+                          setYearRange([mid, mid])
+                        } else {
+                          setYearRange([MIN_YEAR, MAX_YEAR])
+                        }
+                        return next
+                      })
+                    }}
+                    title="Double-click to switch between range and single-year slider"
+                  >
+                    {/* Floating Value Badges */}
+                    <div className="library-year-slider__badges">
+                      <span
+                        className="library-year-slider__badge"
+                        style={{ left: `${((yearRange[0] - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%` }}
+                      >
+                        {yearRange[0]}
+                      </span>
+                      {!singleYearMode && yearRange[1] !== yearRange[0] && (
+                        <span
+                          className="library-year-slider__badge"
+                          style={{ left: `${((yearRange[1] - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%` }}
+                        >
+                          {yearRange[1]}
                         </span>
-                      </button>
-                    )
-                  })}
-                </div>
-                {genres.length > 10 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllGenres(v => !v)}
-                    className="library-filter-group__view-more-btn"
-                  >
-                    {showAllGenres ? (
-                      <><span>Show Less</span><ChevronUp size={12} /></>
-                    ) : (
-                      <><span>View More ({genres.length - 10} more)</span><ChevronDown size={12} /></>
-                    )}
-                  </button>
-                )}
-              </div>
+                      )}
+                    </div>
 
-              {/* Filter Group: Year (Max 10 + View More) */}
-              <div className="library-filter-group">
-                <div className="library-filter-group__header">
-                  <Calendar size={13} className="text-[var(--color-accent-2)]" />
-                  <span>Publication Year</span>
-                  <span className="library-filter-group__total">({years.length})</span>
-                </div>
-                <div className="library-filter-options library-filter-options--pills">
-                  {visibleYears.map(y => {
-                    const strY = String(y)
-                    const active = yearQ.includes(strY)
-                    return (
-                      <button
-                        key={strY}
-                        type="button"
-                        onClick={() => toggleFilter('year', strY)}
-                        className={`library-pill-option ${active ? 'active' : ''}`}
-                      >
-                        {strY}
-                      </button>
-                    )
-                  })}
-                </div>
-                {years.length > 10 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllYears(v => !v)}
-                    className="library-filter-group__view-more-btn"
-                  >
-                    {showAllYears ? (
-                      <><span>Show Less</span><ChevronUp size={12} /></>
-                    ) : (
-                      <><span>View More ({years.length - 10} more)</span><ChevronDown size={12} /></>
-                    )}
-                  </button>
-                )}
-              </div>
+                    <div className="library-year-slider__track">
+                      <div
+                        className="library-year-slider__fill"
+                        style={
+                          singleYearMode
+                            ? {
+                              left: `${((yearRange[0] - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%`,
+                              width: '0%',
+                            }
+                            : {
+                              left: `${((yearRange[0] - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%`,
+                              width: `${((yearRange[1] - yearRange[0]) / (MAX_YEAR - MIN_YEAR)) * 100}%`,
+                            }
+                        }
+                      />
+                      <div className="library-year-slider__ticks" aria-hidden>
+                        {[2000, 2006, 2013, 2020, 2026].map(t => (
+                          <span
+                            key={t}
+                            className="library-year-slider__tick"
+                            style={{ left: `${((t - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%` }}
+                          />
+                        ))}
+                      </div>
+                    </div>
 
-              {/* Filter Group: Institutions (Max 10 + View More with multiline clamp & hover tooltip) */}
-              <div className="library-filter-group">
-                <div className="library-filter-group__header">
-                  <Building2 size={13} className="text-[var(--color-accent-3)]" />
-                  <span>Institution</span>
-                  <span className="library-filter-group__total">({institutions.length})</span>
-                </div>
-                <div className="library-filter-options">
-                  {visibleInstitutions.map(inst => {
-                    const active = institutionQ.some(val => val.toLowerCase() === inst.toLowerCase())
-                    return (
-                      <button
-                        key={inst}
-                        type="button"
-                        onClick={() => toggleFilter('institution', inst)}
-                        className={`library-filter-option library-filter-option--institution ${active ? 'active' : ''}`}
-                        title={inst}
-                      >
-                        <span className="library-filter-option__name library-filter-option__name--clamped">
-                          {inst}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-                {institutions.length > 10 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllInstitutions(v => !v)}
-                    className="library-filter-group__view-more-btn"
-                  >
-                    {showAllInstitutions ? (
-                      <><span>Show Less</span><ChevronUp size={12} /></>
-                    ) : (
-                      <><span>View More ({institutions.length - 10} more)</span><ChevronDown size={12} /></>
-                    )}
-                  </button>
-                )}
-              </div>
+                    <input
+                      type="range"
+                      min={MIN_YEAR}
+                      max={MAX_YEAR}
+                      value={yearRange[0]}
+                      onChange={e => {
+                        const val = Number(e.target.value)
+                        if (singleYearMode) {
+                          setYearRange([val, val])
+                        } else {
+                          setYearRange([Math.min(val, yearRange[1]), yearRange[1]])
+                        }
+                      }}
+                      className="library-year-slider__input"
+                      aria-label="Start publication year"
+                    />
 
-              {/* Filter Group: Keywords / Methodologies (Max 10 + View More) */}
-              <div className="library-filter-group">
-                <div className="library-filter-group__header">
-                  <Tag size={13} className="text-[var(--color-accent-1)]" />
-                  <span>Keywords & Methods</span>
-                  <span className="library-filter-group__total">({allKeywords.length})</span>
-                </div>
-                <div className="library-filter-options library-filter-options--pills">
-                  {visibleKeywords.map(kw => {
-                    const active = keywordQ.some(val => val.toLowerCase() === kw.toLowerCase())
-                    return (
-                      <button
-                        key={kw}
-                        type="button"
-                        onClick={() => toggleFilter('keyword', kw)}
-                        className={`library-pill-option ${active ? 'active' : ''}`}
-                        title={kw}
-                      >
-                        {kw}
-                      </button>
-                    )
-                  })}
-                </div>
-                {allKeywords.length > 10 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllKeywords(v => !v)}
-                    className="library-filter-group__view-more-btn"
-                  >
-                    {showAllKeywords ? (
-                      <><span>Show Less</span><ChevronUp size={12} /></>
-                    ) : (
-                      <><span>View More ({allKeywords.length - 10} more)</span><ChevronDown size={12} /></>
+                    {!singleYearMode && (
+                      <input
+                        type="range"
+                        min={MIN_YEAR}
+                        max={MAX_YEAR}
+                        value={yearRange[1]}
+                        onChange={e => {
+                          const val = Number(e.target.value)
+                          setYearRange([yearRange[0], Math.max(val, yearRange[0])])
+                        }}
+                        className="library-year-slider__input"
+                        aria-label="End publication year"
+                      />
                     )}
-                  </button>
-                )}
-              </div>
+                  </div>
+
+                  <div className="library-year-slider__labels">
+                    <span>{MIN_YEAR}</span>
+                    <span className="library-year-slider__hint">
+                      {singleYearMode ? 'Double-click: Range' : 'Double-click: Single'}
+                    </span>
+                    <span>{MAX_YEAR}</span>
+                  </div>
+                </div>
+
+                {/* Filter Group: Institutions (Max 5 by paper count + Show All) */}
+                <div className="library-filter-group">
+                  <AnimatePresence>
+                    {!subbadgesRetracted && institutionQ.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 16, scale: 0.9 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="library-filter-group__subbadge"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenSubbadge(prev => (prev === 'institution' ? null : 'institution'))}
+                          className={`library-filter-group__subbadge-pill ${openSubbadge === 'institution' ? 'library-filter-group__subbadge-pill--open' : ''}`}
+                          aria-expanded={openSubbadge === 'institution'}
+                          title="Toggle active institution filters"
+                        >
+                          <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                              key={institutionQ.length}
+                              initial={{ opacity: 0, y: -4, scale: 0.85 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 4, scale: 0.85 }}
+                              transition={{ duration: 0.16 }}
+                              style={{ display: 'inline-block' }}
+                            >
+                              {institutionQ.length}x
+                            </motion.span>
+                          </AnimatePresence>
+                        </button>
+                        <AnimatePresence>
+                          {openSubbadge === 'institution' && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+                              transition={{ duration: 0.18 }}
+                              className="library-filter-group__subbadge-list"
+                            >
+                              {institutionQ.map((i, idx) => (
+                                <motion.span
+                                  key={`sub-inst-${i}`}
+                                  initial={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                                  exit={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  transition={{ duration: 0.18, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
+                                  className="library-active-pill"
+                                  title={i}
+                                  onClick={() => toggleFilter('institution', i)}
+                                >
+                                  <span className="library-active-pill__text">{truncateWords(i)}</span>
+                                </motion.span>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div className="library-filter-group__header">
+                    <Building2 size={13} className="text-[var(--color-accent-3)]" />
+                    <span>Institution</span>
+                    <span className="library-filter-group__total">({institutions.length})</span>
+                  </div>
+                  <div className="library-filter-options">
+                    {visibleInstitutions.map(inst => {
+                      const active = institutionQ.some(val => val.toLowerCase() === inst.toLowerCase())
+                      return (
+                        <button
+                          key={inst}
+                          type="button"
+                          onClick={() => toggleFilter('institution', inst)}
+                          className={`library-filter-option library-filter-option--institution ${active ? 'active' : ''}`}
+                          title={inst}
+                        >
+                          <span className="library-filter-option__name library-filter-option__name--clamped">
+                            {inst}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {institutions.length > 5 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllInstitutions(v => !v)}
+                      className="library-filter-group__view-more-btn"
+                    >
+                      {showAllInstitutions ? (
+                        <><span>Show Less</span><ChevronUp size={12} /></>
+                      ) : (
+                        <><span>Show All ({institutions.length - 5} more)</span><ChevronDown size={12} /></>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Filter Group: Keywords / Methodologies (Compact Search + Top 8) */}
+                <div className="library-filter-group">
+                  <AnimatePresence>
+                    {!subbadgesRetracted && keywordQ.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 16, scale: 0.9 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="library-filter-group__subbadge"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenSubbadge(prev => (prev === 'keyword' ? null : 'keyword'))}
+                          className={`library-filter-group__subbadge-pill ${openSubbadge === 'keyword' ? 'library-filter-group__subbadge-pill--open' : ''}`}
+                          aria-expanded={openSubbadge === 'keyword'}
+                          title="Toggle active keyword filters"
+                        >
+                          <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                              key={keywordQ.length}
+                              initial={{ opacity: 0, y: -4, scale: 0.85 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 4, scale: 0.85 }}
+                              transition={{ duration: 0.16 }}
+                              style={{ display: 'inline-block' }}
+                            >
+                              {keywordQ.length}x
+                            </motion.span>
+                          </AnimatePresence>
+                        </button>
+                        <AnimatePresence>
+                          {openSubbadge === 'keyword' && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+                              transition={{ duration: 0.18 }}
+                              className="library-filter-group__subbadge-list"
+                            >
+                              {keywordQ.map((k, idx) => (
+                                <motion.span
+                                  key={`sub-kw-${k}`}
+                                  initial={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                                  exit={{ opacity: 0, x: 10, scale: 0.92 }}
+                                  transition={{ duration: 0.18, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
+                                  className="library-active-pill"
+                                  title={k}
+                                  onClick={() => toggleFilter('keyword', k)}
+                                >
+                                  <span className="library-active-pill__text">{truncateWords(k)}</span>
+                                </motion.span>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div className="library-filter-group__header">
+                    <Tag size={13} className="text-[var(--color-accent-1)]" />
+                    <span>Keywords & Methods</span>
+                    <span className="library-filter-group__total">({allKeywords.length})</span>
+                  </div>
+                  <input
+                    type="search"
+                    value={keywordSearch}
+                    onChange={e => setKeywordSearch(e.target.value)}
+                    placeholder="Filter keywords..."
+                    className="library-keyword-search"
+                    aria-label="Filter keywords"
+                  />
+                  <div className="library-filter-options library-filter-options--pills">
+                    {visibleKeywords.map(kw => {
+                      const active = keywordQ.some(val => val.toLowerCase() === kw.toLowerCase())
+                      return (
+                        <button
+                          key={kw}
+                          type="button"
+                          onClick={() => toggleFilter('keyword', kw)}
+                          className={`library-pill-option ${active ? 'active' : ''}`}
+                          title={kw}
+                        >
+                          {kw}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {!keywordSearch.trim() && filteredKeywords.length > 8 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllKeywords(v => !v)}
+                      className="library-filter-group__view-more-btn"
+                    >
+                      {showAllKeywords ? (
+                        <><span>Show Less</span><ChevronUp size={12} /></>
+                      ) : (
+                        <><span>Show All ({filteredKeywords.length - 8} more)</span><ChevronDown size={12} /></>
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </aside>
@@ -436,26 +826,30 @@ export function LibraryBrowse() {
                 </button>
               </div>
             ) : (
-              Array.from(papersByGenre.entries()).map(([genreName, papersInGenre]) => (
-                <ScrollSection key={genreName} as="section" className="library-genre-section">
-                  <div className="library-genre-section__header">
-                    <div className="library-genre-section__title-wrap">
-                      <h2 className="library-genre-section__title">{genreName}</h2>
-                      <span className="library-genre-section__count">
-                        {papersInGenre.length} {papersInGenre.length === 1 ? 'Publication' : 'Publications'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="library-genre-row">
-                    {papersInGenre.map(paper => (
-                      <div key={paper.id} className="library-genre-row__item">
-                        <PaperCard paper={paper} compact />
+              Array.from(papersByGenre.entries()).map(([genreName, papersInGenre]) => {
+                const GenreIcon = getGenreIcon(genreName)
+                return (
+                  <ScrollSection key={genreName} as="section" className="library-genre-section">
+                    <div className="library-genre-section__header">
+                      <div className="library-genre-section__title-wrap">
+                        <GenreIcon size={20} strokeWidth={1.4} className="library-genre-section__icon" />
+                        <h2 className="library-genre-section__title">{genreName}</h2>
+                        <span className="library-genre-section__count">
+                          {papersInGenre.length} {papersInGenre.length === 1 ? 'Publication' : 'Publications'}
+                        </span>
                       </div>
-                    ))}
-                  </div>
-                </ScrollSection>
-              ))
+                    </div>
+
+                    <div className="library-genre-row">
+                      {papersInGenre.map(paper => (
+                        <div key={paper.id} className="library-genre-row__item">
+                          <PaperCard paper={paper} compact />
+                        </div>
+                      ))}
+                    </div>
+                  </ScrollSection>
+                )
+              })
             )}
           </main>
         </div>

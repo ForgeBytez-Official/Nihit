@@ -1,0 +1,100 @@
+{
+    "id": "AfrinaRahman_2019_Effect-of-crop-establishment-methods_jbau.v17i4.44621",
+    "genre": "agriculture",
+    "title": "Effect of crop establishment methods on the yield of boro rice",
+    "authors": [
+        {
+            "name": "Afrina Rahman",
+            "role": "author"
+        },
+        {
+            "name": "Md. Abdus Salam",
+            "role": "author"
+        },
+        {
+            "name": "Md. Abdul Kader",
+            "role": "author"
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Agronomy, Bangladesh Agricultural University",
+            "location": "Mymensingh 2202, Bangladesh"
+        }
+    ],
+    "year": 2019,
+    "publishedDate": "2019-12-31",
+    "doi": "10.3329/jbau.v17i4.44621",
+    "doiCode": "10.3329/jbau.v17i4.44621",
+    "paperCode": "jbau.v17i4.44621",
+    "license": "CC BY 4.0",
+    "keywords": [
+        "Crop establishment methods",
+        "Variety",
+        "Yield",
+        "Boro rice"
+    ],
+    "abstract": "Yield and yield penalty as well as economic suitability of various high yielding varieties needed to be assessed by different crop establishment methods before promoting a sustainable crop establishment method in Bangladesh. Therefore, an experiment was conducted at the Agronomy Field Laboratory, Bangladesh Agricultural University, Mymensingh during November 2017 to June 2018 to study the effect of crop establishment methods on the yield and economics of boro rice. The experiment comprised of two factors; factor A: methods of crop establishment viz. dry direct seeding, unpuddle transplanting, AWD (alternate wetting and drying) and puddle transplanting; factor B: rice cultivars viz. BRRI dhan28, BRRI dhan58, BRRI dhan74 and BRRI hybrid dhan3. The experiment was laid out in a split-plot design with three replications where method of crop establishment was assigned to the main plot and rice cultivar was assigned to the sub plots. The results showed that plant height, number of total tillers hill^-1, effective tillers hill^-1, number of grains panicle^-1, grain yield, straw yield and harvest index were significantly influenced by crop establishment methods. The highest grain yield (5.54 t ha^-1) was obtained in puddle transplanting method due to production of higher number of effective tiller hill^-1 and higher number of grains panicle^-1. Among varieties, the highest grain yield (4.80 t ha^-1) was obtained in BRRI hybrid dhan3. The highest grain yield (6.21 t ha^-1) was found in puddle transplanting with BRRI dhan28, while the lowest grain yield (2.80 t ha^-1) was produced in dry direct seeding with BRRI dhan28. From the economic analysis it is observed that the highest BCR (benefit cost ratio) was observed in puddle transplanting with BRRI dhan28. Puddle transplanting with BRRI dhan28 might be recommended for obtaining higher grain yield and higher BCR of boro rice.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Rice (Oryza sativa L.) is the staple food of Bangladesh, occupying roughly 77% of cropped area, engaging 60-70% of agricultural labor, contributing half of agricultural GDP and one-sixth of national income, and supplying 18.01 million tons of boro rice (mean yield 4.03 t ha^-1) out of 33.803 million tons of milled rice in FY 2016-17.",
+                "Because horizontal land expansion is constrained by population growth and shrinking farmland, increasing per-unit-area yield alongside water-saving practices such as alternate wetting and drying (AWD), dry direct-seeded rice (DSR), and system of rice intensification (SRI) is essential. This study evaluates crop establishment methods and boro rice varieties for yield performance and economic suitability."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and Methods",
+            "content": [
+                "The study was conducted from November 2017 to June 2018 at the Agronomy Field Laboratory, Bangladesh Agricultural University, Mymensingh (AEZ-9, Old Brahmaputra Floodplain; 24.75°N, 90.50°E, 18 m elevation; soil pH 5.9-6.5) in a split-plot design with three replications across 48 unit plots (4 m x 2.5 m each).",
+                "Main plots tested four crop establishment methods—dry direct seeding, unpuddle transplanting, AWD (alternate wetting and drying), and puddle transplanting—and subplots tested four boro rice cultivars: BRRI dhan28, BRRI dhan58, BRRI dhan74, and BRRI hybrid dhan3, fertilized with 300-100-120-60-10 kg ha^-1 of urea, MoP, TSP, gypsum, and zinc sulphate.",
+                "Nursery seeds were sown on 22 November 2017, transplanting and direct seeding occurred on 30 December 2017 at 25 cm x 15 cm spacing (two seedlings hill^-1) with 7, 10, 15, and 15 irrigations for dry direct seeding, AWD, unpuddle transplanting, and puddle transplanting, respectively, and harvesting took place at 160 DAS (1 May 2018) for transplanted/AWD plots and 151 DAS (30 May 2018) for dry direct-seeded plots. Growth, yield components, grain and straw yields (from a central 1 m x 1 m area, sun-dried to 14% moisture), harvest index, and partial budget / benefit-cost ratio (BCR) were analyzed via ANOVA and DMRT in MSTAT-C."
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results and Discussion",
+            "content": [
+                "Crop establishment method significantly influenced plant height, total and effective tillers hill^-1, grains panicle^-1, grain yield, straw yield, and harvest index, with puddle transplanting achieving the highest plant height (94.56 cm), total tillers hill^-1 (13.10), effective tillers hill^-1 (10.62), grains panicle^-1 (99.95), grain yield (5.54 t ha^-1), straw yield (6.43 t ha^-1), and harvest index (46.69%), whereas dry direct seeding recorded the lowest values (85.81 cm height, 9.50 total tillers, 7.98 effective tillers, 86.68 grains panicle^-1, 3.13 t ha^-1 grain yield, 4.54 t ha^-1 straw yield, and 40.56% harvest index).",
+                {
+                    "type": "image",
+                    "src": "./table-1-effect-of-methods-of-crop-establishment-on-crop-character-and-yield-component-of-boro-rice.png",
+                    "caption": "Table 1. Effect of methods of crop establishment on crop character and yield component of boro rice"
+                },
+                "Rice varieties significantly differed in plant height, total and effective tillers hill^-1, panicle length, grains panicle^-1, and 1000-grain weight, with BRRI hybrid dhan3 producing the tallest plants (94.95 cm in Table 2; 94.85 cm in text), longest panicles (22.51 cm), most grains panicle^-1 (103.10), heaviest 1000-grain weight (26.65 g), and numerically highest grain yield (4.80 t ha^-1) and straw yield (5.82 t ha^-1), while BRRI dhan28 had the highest total tillers (13.90) and effective tillers hill^-1 (11.00).",
+                {
+                    "type": "image",
+                    "src": "./table-2-effect-of-variety-on-crop-character-and-yield-component-of-boro-rice.png",
+                    "caption": "Table 2. Effect of variety on crop character and yield component of boro rice"
+                },
+                "Interaction effects between establishment method and variety were significant for total tillers hill^-1, effective tillers hill^-1, panicle length, grains panicle^-1, and sterile spikelets panicle^-1, with puddle transplanting x BRRI dhan28 (M4V1) recording the highest total tillers (16.60), effective tillers (13.27), and numerically highest grain yield (6.21 t ha^-1), puddle transplanting x BRRI hybrid dhan3 (M4V4) recording the longest panicle (23.92 cm) and most grains panicle^-1 (126.20), and dry direct seeding x BRRI dhan28 (M1V1) producing the lowest grain yield (2.80 t ha^-1).",
+                {
+                    "type": "image",
+                    "src": "./table-3-interaction-effect-of-variety-and-methods-of-crop-establishment-on-crop-character-and-yield-component-of-boro-rice.png",
+                    "caption": "Table 3. Interaction effect of variety and methods of crop establishment on crop character and yield component of boro rice"
+                },
+                "Economic partial budget evaluation showed the highest benefit-cost ratio (BCR = 1.45) under puddle transplanting with BRRI dhan28 and the lowest BCR (0.70) under dry direct seeding with BRRI dhan28.",
+                {
+                    "type": "image",
+                    "src": "./fig-1-benefit-cost-ratio-bcr-of-different-crop-establishment-method-in-boro-rice.png",
+                    "caption": "Fig. 1 Benefit cost ratio (BCR) of different crop establishment method in boro rice"
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Conclusion",
+            "content": [
+                "Puddle transplanting combined with BRRI dhan28 achieved both the highest grain yield (6.21 t ha^-1) and highest benefit-cost ratio (1.45), making it a promising option for increasing boro rice productivity and lowering relative production costs."
+            ]
+        }
+    ],
+    "pdf": "paper.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Rahman, A., Salam, M. A., & Kader, M. A. (2019). Effect of crop establishment methods on the yield of boro rice. Journal of Bangladesh Agricultural University, 17(4), 521-525. https://doi.org/10.3329/jbau.v17i4.44621"
+    }
+}
