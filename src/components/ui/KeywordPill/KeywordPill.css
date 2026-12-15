@@ -1,0 +1,23 @@
+.keyword-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-subtitle);
+  font-size: 0.725rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--color-accent-2) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-2) 20%, transparent);
+  color: var(--color-accent-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.keyword-pill:hover,
+.keyword-pill.active {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}

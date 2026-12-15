@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BookOpen } from 'lucide-react'
 import { animFadeUp, animStaggerContainer } from '../../lib/animations'
@@ -23,6 +23,7 @@ import {
   InteractiveMetadataSidebar,
 } from './components'
 
+import NotFound from '../NotFound/NotFound'
 import './FocusedPaper.css'
 
 export default function FocusedPaper() {
@@ -214,33 +215,6 @@ export default function FocusedPaper() {
     }
   }
 
-  if (!paper) {
-    return (
-      <main className="focused-page">
-        <div className="container">
-          <motion.div initial="hidden" animate="visible" variants={animFadeUp} className="focused-404">
-            <span className="focused-404__code">404</span>
-            <h1 className="focused-404__title">Paper Not Found</h1>
-            <p className="focused-404__text">
-              We couldn't locate any research paper with identifier <code className="focused-404__mono">{id}</code> in the nihit archive.
-            </p>
-            <div className="focused-404__actions">
-              <Link to="/library" className="focused-btn focused-btn--primary">
-                <BookOpen size={16} />
-                <span>Browse Entire Library</span>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </main>
-    )
-  }
-
-  const handleDownload = () => {
-    downloadFile(paperDownloadUrl(paper), { filename: paperDownloadName(paper) })
-    showNotification('Download started')
-  }
-
   const handleTogglePdfDrawer = useCallback(() => {
     setIsPdfDrawerOpen(prev => {
       const next = !prev
@@ -260,6 +234,15 @@ export default function FocusedPaper() {
       return next
     })
   }, [])
+
+  if (!paper) {
+    return <NotFound />
+  }
+
+  const handleDownload = () => {
+    downloadFile(paperDownloadUrl(paper), { filename: paperDownloadName(paper) })
+    showNotification('Download started')
+  }
 
   const handlePreview = () => {
     handleTogglePdfDrawer()

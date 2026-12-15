@@ -155,16 +155,21 @@ for (const [path, mod] of Object.entries(jsonGlob)) {
   // Transform and normalize sections
   const transformedSections = (paper.sections || []).map((sec) => normalizeSection(sec, paperDir))
 
-  paperById.set(id, {
+  const resolvedId = paper.id || id
+  const entry: Paper = {
     ...paper,
-    id: paper.id || id,
+    id: resolvedId,
     genre: paper.genre || genreFromPath(path),
     pdf: pdfUrlFor(id) || paper.pdf,
     sections: transformedSections,
-  })
+  }
+  paperById.set(resolvedId, entry)
+  if (resolvedId !== id) {
+    paperById.set(id, entry)
+  }
 }
 
-export const papers: Paper[] = Array.from(paperById.values())
+export const papers: Paper[] = Array.from(new Set(paperById.values()))
 
 export function getAllPapers(): Paper[] {
   return papers

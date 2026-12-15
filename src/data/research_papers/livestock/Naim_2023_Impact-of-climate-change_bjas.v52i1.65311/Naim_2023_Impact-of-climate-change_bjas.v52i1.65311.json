@@ -1,0 +1,179 @@
+{
+    "id": "Naim_2023_Impact-of-climate-change_bjas.v52i1.65311",
+    "genre": "livestock",
+    "title": "Impact of climate change on livestock production in Bangladesh - A review",
+    "authors": [
+        {
+            "name": "Z Naim^",
+            "role": "author",
+            "startingAuthor": true
+        },
+        {
+            "name": "M Asaduzzaman",
+            "role": "author"
+        },
+        {
+            "name": "M Akter",
+            "role": "author"
+        },
+        {
+            "name": "MS Islam*",
+            "role": "author",
+            "corresponding": true
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Animal Production and Management, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Department of Dairy Science, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Department of Animal Nutrition, Genetics and Breeding, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        }
+    ],
+    "year": 2023,
+    "publishedDate": "2023-03",
+    "doi": "https://doi.org/10.3329/bjas.v52i1.65311",
+    "doiCode": "10.3329/bjas.v52i1.65311",
+    "paperCode": "bjas.v52i1.65311",
+    "license": "CC-BY-4.0",
+    "keywords": [
+        "climate change",
+        "livestock production",
+        "flood",
+        "drought",
+        "salinity"
+    ],
+    "abstract": "Review summarizing climate-related hazards affecting livestock production in Bangladesh—including rising temperatures, shifting rainfall, drought, floods, riverbank erosion, salinity, and cyclones—along with impacts on fodder, water, productivity, reproduction, disease, and genetic diversity, as well as adaptation and mitigation options such as local breed improvement, integrated farming, climate-resilient housing, alternative flood feeds, and insurance.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Overview of global warming and greenhouse gas emissions, the economic role and population size of Bangladesh's livestock sector, and projected climate risks such as temperature rise, altered monsoon rainfall, and sea level rise.",
+                "Discussion of regional climatic hazards across Bangladesh's seven climatic zones, agricultural greenhouse gas contributions, economic vulnerability, and the need for targeted adaptation, mitigation, and local breed improvement."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and Methods",
+            "content": [
+                "Compilation of secondary literature from published research and review articles, conference papers, and research or survey reports examining climate change impacts on livestock productivity in Bangladesh."
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results and Discussion",
+            "subsections": [
+                {
+                    "number": "3.1",
+                    "subtitle": "Climate change variables and their impact on the livestock production sector",
+                    "content": [
+                        "Summary of how climate hazards affect livestock systems across Bangladesh, referencing Table 1 for the country's seven climatic zones.",
+                        {
+                            "type": "image",
+                            "src": "./table-1-climatic-zones-of.png",
+                            "caption": "Table 1: Climatic zones of Bangladesh"
+                        },
+                        "Review of historical and projected shifts in temperature and rainfall in Bangladesh, regional precipitation and warming trends, and associated impacts on animal mating behavior and productivity.",
+                        "Assessment of agricultural drought vulnerability, historical drought impacts on livestock in Bangladesh and neighboring regions, regional rainfall deficits, and risks to water and fodder supplies.",
+                        "Analysis of river flooding, seasonal flood windows, flash floods, and extreme flood events affecting livestock survival, feed availability, and market prices.",
+                        "Evaluation of coastal salinity intrusion into water and fodder crops, resulting animal health and productivity challenges, and long-term declines in coastal livestock suitability.",
+                        "Review of riverbank erosion displacing communities and grazing land while causing asset and livestock losses across vulnerable riverine districts.",
+                        "Overview of cyclones, storm surges, floods, hailstorms, tornadoes, and sea level rise threatening coastal and lowland livestock populations.",
+                        "Examination of climate impacts on grasslands, fodder biomass and digestibility, crop yields, and grazing availability that constrain livestock nutrition.",
+                        "Discussion of rising livestock water demand alongside declining freshwater quality and availability due to salinization and groundwater depletion.",
+                        {
+                            "type": "image",
+                            "src": "./figure-1-average-temperature-and.png",
+                            "caption": "Figure 1: Average temperature and rainfall in Bangladesh during 2013-2021 (Trading Economics, 2023)"
+                        },
+                        "Review of weather-sensitive infectious and vector-borne diseases, parasites, and health conditions exacerbated by floods, heat stress, fog, and salinity.",
+                        "Assessment of thermoregulation limits and heat stress effects on feed intake, milk yield, growth, and breed suitability across dairy, beef, and indigenous livestock.",
+                        "Summary of how heat stress, humidity, and untimely rainfall disrupt estrus, conception, and reproductive performance in cattle and buffalo.",
+                        "Discussion of threats to animal genetic diversity and breed survival, emphasizing conservation and improvement of adapted indigenous breeds such as Red Chittagong Cattle, Pabna Cattle, and Black Bengal goat."
+                    ]
+                },
+                {
+                    "number": "3.2",
+                    "subtitle": "Adaptation and mitigation strategies of the climate change effects on livestock production",
+                    "content": [
+                        "Introduction to practical adaptation and hazard-mitigation measures for livestock systems, summarized in Table 2.",
+                        {
+                            "type": "image",
+                            "src": "./table-2-adaptation-and-mitigation.png",
+                            "caption": "Table 2: Adaptation and mitigation strategies of the climate change effects on livestock production"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Conclusion",
+            "content": [
+                "Synthesis of climate hazards and heat stress impacts on Bangladesh's livestock sector, key adaptation and policy priorities including breed selection, resilient housing, altered feeding, and livestock insurance, and six research gaps requiring future investigation."
+            ]
+        },
+        {
+            "number": 5,
+            "title": "Author's Contribution",
+            "content": [
+                "Equal contribution by all authors to the manuscript."
+            ]
+        },
+        {
+            "number": 6,
+            "title": "Conflict of Interest",
+            "content": [
+                "No conflicts of interest declared."
+            ]
+        },
+        {
+            "number": 7,
+            "title": "Data Availability",
+            "content": [
+                "Research data available upon reasonable request from the first author."
+            ]
+        },
+        {
+            "number": 8,
+            "title": "Funding",
+            "content": [
+                "No funding received for this work."
+            ]
+        },
+        {
+            "number": 9,
+            "title": "Ethical Approval",
+            "content": [
+                "Not applicable."
+            ]
+        },
+        {
+            "number": 10,
+            "title": "Consent for Publication",
+            "content": [
+                "All authors approved the published version of the manuscript."
+            ]
+        },
+        {
+            "number": 11,
+            "title": "References",
+            "content": [
+                "Complete list of cited literature references (1 to 71) compiled in the review article."
+            ]
+        }
+    ],
+    "pdf": "65311_1-14.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Naim, Z., Asaduzzaman, M., Akter, M., & Islam, M. S. (2023). Impact of climate change on livestock production in Bangladesh - A review. Bangladesh Journal of Animal Science, 52(1), 1–14. https://doi.org/10.3329/bjas.v52i1.65311"
+    }
+}

@@ -1,0 +1,231 @@
+{
+    "id": "Akter_2024_Retrospective-case-study-of_bjas.v53i4.78848",
+    "genre": "livestock",
+    "title": "Retrospective case study of livestock diseases recorded at Fulbaria upazila veterinary hospital in Mymensingh district of Bangladesh",
+    "authors": [
+        {
+            "name": "R Akter^",
+            "role": "author",
+            "startingAuthor": true
+        },
+        {
+            "name": "T Soltana",
+            "role": "author"
+        },
+        {
+            "name": "N Nisa",
+            "role": "author"
+        },
+        {
+            "name": "T Rahman",
+            "role": "author"
+        },
+        {
+            "name": "MR Islam",
+            "role": "author"
+        },
+        {
+            "name": "MM Hossain",
+            "role": "author"
+        },
+        {
+            "name": "J Alam*",
+            "role": "author",
+            "corresponding": true
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Anatomy, Histology and Physiology, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Directorate General of Health Services, The Government of the People's Republic of Bangladesh",
+            "location": "Bangladesh"
+        },
+        {
+            "name": "Department of Surgery and Theriogenology, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        }
+    ],
+    "year": 2024,
+    "publishedDate": "2024-12-31",
+    "doi": "https://doi.org/10.3329/bjas.v53i4.78848",
+    "doiCode": "10.3329/bjas.v53i4.78848",
+    "paperCode": "bjas.v53i4.78848",
+    "license": "CC-BY-4.0",
+    "keywords": [
+        "occurrence",
+        "suspected",
+        "diseases",
+        "livestock",
+        "veterinary hospital"
+    ],
+    "abstract": "The present study was undertaken to find out the suspected livestock cases recorded in upazila veterinary hospital from October 1, 2021, to November 30, 2022. The data were collected from the registered book that was maintained at the upazila livestock office. We found that cattle, goats, chickens, ducks, and pigeons were common livestock species taken to veterinary hospitals. We also found that clinical cases of animals were treated based on clinical history, clinical signs, and physical examination and diseases were grouped as infectious and non-infectious diseases in cattle and goats, diseases of chicken, duck, and pigeons. The relative ratio of occurrence of lumpy skin diseases and peste des petitis ruminants was high among other infectious diseases in cattle and goats respectively. By contrast, the relative ratio of occurrences of non-infectious bloat was high among other non-infectious diseases in cattle and goats. We also found that clinical cases in poultry were treated based on clinical history, clinical signs, physical examination, and postmortem examination and were grouped as diseases in chickens, ducks, and pigeons. The relative ratio of occurrences of visceral gout, duck viral enteritis, and pigeon pox was high among other diseases in chicken, duck, and pigeon respectively during the study period. In summary, the findings have indicated the various clinical cases, diagnoses, treatment approaches, and incidence in livestock species at Fulbaria upazila veterinary hospital of Mymensingh district of Bangladesh.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Overview of Bangladesh's rural economy, reliance on crop, fish, and livestock production, rising demand for animal-origin foods, livestock's share of animal protein and GDP, meat/milk/egg production growth, national livestock population figures (DLS, 2021-2022), and disease/farming constraints reported across upazila veterinary hospitals in various districts.",
+                "Rationale for investigating livestock and poultry diseases and disorders recorded at the Fulbaria upazila veterinary hospital in Mymensingh district to guide priority-based research, treatment, and animal health management."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Methodology",
+            "content": [
+                "Description of the study area in Fulbaria upazila (Mymensingh district) and review of clinical cases recorded in the veterinary hospital register book with permission from the upazila livestock officer, diagnosed via clinical history, owner complaints, physical examination, clinical signs, gross pathology, and laboratory procedures.",
+                "Statistical analysis performed in Microsoft Excel using relative ratios standardized against a reference value of 1 within each disease group."
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results",
+            "subsections": [
+                {
+                    "number": "3.1",
+                    "subtitle": "Relative ratio of clinical cases of livestock",
+                    "content": [
+                        "Identification of cattle, goats, chickens, ducks, and pigeons as the principal species treated at Fulbaria upazila veterinary hospital, with goats and cattle most common among livestock and chickens most numerous among poultry.",
+                        {
+                            "type": "image",
+                            "src": "./fig-1-relative-ratio-diseases-in.png",
+                            "caption": "Fig 1. Relative ratio diseases in livestock species."
+                        }
+                    ]
+                },
+                {
+                    "number": "3.2",
+                    "subtitle": "Relative ratio of infectious diseases in livestock",
+                    "content": [
+                        "Summary of infectious diseases (bacterial, viral, fungal, and parasitic) recorded in cattle and goats, with lumpy skin disease highest in cattle and peste des petits ruminants highest in goats.",
+                        {
+                            "type": "image",
+                            "src": "./fig-2-relative-ratio-of-infectious.png",
+                            "caption": "Fig 2. Relative ratio of infectious diseases in cattle."
+                        },
+                        {
+                            "type": "image",
+                            "src": "./fig-3-relative-ratio-of-infectious.png",
+                            "caption": "Fig 3. Relative ratio of infectious diseases in goats."
+                        }
+                    ]
+                },
+                {
+                    "number": "3.3",
+                    "subtitle": "Relative ratio of non-infectious diseases in livestock",
+                    "content": [
+                        "Summary of nutritional, metabolic, surgical, and theriogenological conditions in cattle and goats, with bloat showing the highest relative ratio in both species.",
+                        {
+                            "type": "image",
+                            "src": "./fig-4-relative-ratio-of-non-infectious.png",
+                            "caption": "Fig 4. Relative ratio of non-infectious diseases in cattle."
+                        },
+                        {
+                            "type": "image",
+                            "src": "./fig-5-relative-ratio-of-non-infectious.png",
+                            "caption": "Fig 5. Relative ratio of non-infectious diseases in goats."
+                        }
+                    ]
+                },
+                {
+                    "number": "3.4",
+                    "subtitle": "Relative ratio of diseases in poultry",
+                    "content": [
+                        "Summary of diseases and conditions recorded in chickens, ducks, and pigeons, with visceral gout highest in chickens, duck viral enteritis highest in ducks, and pigeon pox highest in pigeons.",
+                        {
+                            "type": "image",
+                            "src": "./fig-6-relative-ratio-of-diseases.png",
+                            "caption": "Fig. 6 Relative ratio of diseases in chicken."
+                        },
+                        {
+                            "type": "image",
+                            "src": "./fig-7-relative-ratio-of-diseases.png",
+                            "caption": "Fig 7. Relative ratio of diseases in duck."
+                        },
+                        {
+                            "type": "image",
+                            "src": "./fig-8-relative-ratio-of-diseases.png",
+                            "caption": "Fig 8. Relative ratio of diseases in pigeon."
+                        }
+                    ]
+                },
+                {
+                    "number": "3.5",
+                    "subtitle": "Relative ratio of diseases of livestock over the year",
+                    "content": [
+                        "Quarterly seasonal distribution of registered cases across cattle, goats, chickens, ducks, and pigeons.",
+                        {
+                            "type": "image",
+                            "src": "./fig-9-relative-ratio-of-occurrences.png",
+                            "caption": "Fig 9. Relative ratio of occurrences of diseases in livestock during the study period."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Discussion",
+            "content": [
+                "Interpretation of species case patterns, rural transport constraints for large animals, poultry veterinary service patterns, diagnostic limitations, and comparisons with prior regional studies across infectious, parasitic, nutritional/metabolic, surgical, gynecological, and poultry diseases."
+            ]
+        },
+        {
+            "number": 5,
+            "title": "Conclusion",
+            "content": [
+                "Summary of predominant species and disease groups treated at Fulbaria upazila veterinary hospital and recommendations to improve scientific husbandry, vaccination, diagnostics, and veterinary extension services for smallholder farmers."
+            ]
+        },
+        {
+            "number": 6,
+            "title": "Acknowledgment",
+            "content": [
+                "Appreciation to the livestock officer and veterinary surgeon of Fulbaria upazila, Mymensingh district, for assistance with register data collection."
+            ]
+        },
+        {
+            "number": 7,
+            "title": "Author's contribution",
+            "content": [
+                "Roles of each co-author in conceptualization, data analysis, graphical presentation, data collection, and manuscript review and approval."
+            ]
+        },
+        {
+            "number": 8,
+            "title": "Consent to participate",
+            "content": [
+                "Authors consented to participate as needed."
+            ]
+        },
+        {
+            "number": 9,
+            "title": "Consent for publication",
+            "content": [
+                "All authors consented to publication in Bangladesh Journal of Animal Science."
+            ]
+        },
+        {
+            "number": 10,
+            "title": "Conflict of interest",
+            "content": [
+                "No conflict of interest declared."
+            ]
+        },
+        {
+            "number": 11,
+            "title": "References",
+            "content": [
+                "Complete list of cited references in the article."
+            ]
+        }
+    ],
+    "pdf": "135-143_78848.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Akter, R., Soltana, T., Nisa, N., Rahman, T., Islam, M. R., Hossain, M. M., & Alam, J. (2024). Retrospective case study of livestock diseases recorded at Fulbaria upazila veterinary hospital in Mymensingh district of Bangladesh. Bangladesh Journal of Animal Science, 53(4), 135–143. https://doi.org/10.3329/bjas.v53i4.78848"
+    }
+}

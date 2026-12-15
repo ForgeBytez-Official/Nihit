@@ -11,16 +11,11 @@ import {
   Hash,
   Clock,
   Sparkles,
-  Sprout,
-  Fish,
-  Leaf,
-  FlaskConical,
-  Microscope,
-  BookOpen,
 } from 'lucide-react'
 import type { Paper } from '../../../../../lib/paperTypes'
 import { FormattedAuthorName } from '../../../../../components/ui/AuthorMark/AuthorMark'
 import '../../../../../components/ui/AuthorMark/AuthorMark.css'
+import { getGenreIcon } from '../../../../../lib/genreIcons'
 import './InteractiveMetadataSidebar.css'
 
 interface InteractiveMetadataSidebarProps {
@@ -45,18 +40,7 @@ export const InteractiveMetadataSidebar: React.FC<InteractiveMetadataSidebarProp
       <div className="interactive-meta-list">
         {/* Genre / Subject */}
         {paper.genre && (() => {
-          const g = paper.genre.toLowerCase()
-          const GenreIcon = g.includes('agri')
-            ? Sprout
-            : g.includes('aqua') || g.includes('fish')
-              ? Fish
-              : g.includes('bio') || g.includes('eco')
-                ? Leaf
-                : g.includes('chem')
-                  ? FlaskConical
-                  : g.includes('med') || g.includes('micro')
-                    ? Microscope
-                    : BookOpen
+          const GenreIcon = getGenreIcon(paper.genre)
           return (
             <div className="interactive-meta-row">
               <span className="interactive-meta-row__label">
@@ -68,7 +52,7 @@ export const InteractiveMetadataSidebar: React.FC<InteractiveMetadataSidebarProp
                 className="interactive-pill interactive-pill--genre"
                 title={`Explore all papers in ${paper.genre}`}
               >
-                <GenreIcon size={13} strokeWidth={1.6} />
+                {GenreIcon && <GenreIcon size={13} strokeWidth={1.6} />}
                 <span>{paper.genre}</span>
                 <ExternalLink size={11} className="pill-arrow" />
               </Link>

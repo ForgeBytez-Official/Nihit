@@ -14,13 +14,9 @@ import {
   SlidersHorizontal,
   ChevronDown,
   ChevronUp,
-  Sprout,
-  Fish,
-  Microscope,
-  FlaskConical,
-  Leaf,
-  BookOpen,
 } from 'lucide-react'
+import { getGenreIcon } from '../../lib/genreIcons'
+import { KeywordPill } from '../../components/ui/KeywordPill/KeywordPill'
 import './LibraryBrowse.css'
 
 export function LibraryBrowse() {
@@ -184,15 +180,6 @@ export function LibraryBrowse() {
     })
   }, [genres, allPapers])
 
-  const getGenreIcon = (genreName: string) => {
-    const g = genreName.toLowerCase()
-    if (g.includes('agri')) return Sprout
-    if (g.includes('aqua') || g.includes('fish')) return Fish
-    if (g.includes('bio') || g.includes('eco')) return Leaf
-    if (g.includes('chem')) return FlaskConical
-    if (g.includes('med') || g.includes('micro')) return Microscope
-    return BookOpen
-  }
 
   const truncateWords = (text: string, maxWords = 3) => {
     const words = text.trim().split(/\s+/)
@@ -378,7 +365,7 @@ export function LibraryBrowse() {
                           className={`library-genre-tile ${active ? 'active' : ''}`}
                           title={`${g} (${count})`}
                         >
-                          <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />
+                          {Icon && <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />}
                           <span className="library-genre-tile__meta">
                             <span className="library-genre-tile__name">{g}</span>
                             <span className="library-genre-tile__count">
@@ -412,7 +399,7 @@ export function LibraryBrowse() {
                                 className={`library-genre-tile ${active ? 'active' : ''}`}
                                 title={`${g} (${count})`}
                               >
-                                <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />
+                                {Icon && <Icon size={20} strokeWidth={1.4} className="library-genre-tile__icon" />}
                                 <span className="library-genre-tile__meta">
                                   <span className="library-genre-tile__name">{g}</span>
                                   <span className="library-genre-tile__count">
@@ -783,15 +770,12 @@ export function LibraryBrowse() {
                     {visibleKeywords.map(kw => {
                       const active = keywordQ.some(val => val.toLowerCase() === kw.toLowerCase())
                       return (
-                        <button
+                        <KeywordPill
                           key={kw}
-                          type="button"
+                          keyword={kw}
+                          active={active}
                           onClick={() => toggleFilter('keyword', kw)}
-                          className={`library-pill-option ${active ? 'active' : ''}`}
-                          title={kw}
-                        >
-                          {kw}
-                        </button>
+                        />
                       )
                     })}
                   </div>
@@ -832,7 +816,7 @@ export function LibraryBrowse() {
                   <ScrollSection key={genreName} as="section" className="library-genre-section">
                     <div className="library-genre-section__header">
                       <div className="library-genre-section__title-wrap">
-                        <GenreIcon size={20} strokeWidth={1.4} className="library-genre-section__icon" />
+                        {GenreIcon && <GenreIcon size={20} strokeWidth={1.4} className="library-genre-section__icon" />}
                         <h2 className="library-genre-section__title">{genreName}</h2>
                         <span className="library-genre-section__count">
                           {papersInGenre.length} {papersInGenre.length === 1 ? 'Publication' : 'Publications'}
