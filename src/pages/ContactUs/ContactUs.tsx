@@ -10,10 +10,6 @@ export default function ContactUs() {
       <div className="container">
         <ScrollSection as="div" edge="top" viewportMargin="-20px 0px -20px 0px">
           <div className="contact-page-header">
-            <span className="contact-page-header__badge">
-              <Sparkles size={14} className="text-[var(--color-accent-1)]" />
-              Communication &amp; Editorial Support
-            </span>
             <h1 className="contact-page-header__title">Let&apos;s talk about the archive</h1>
             <p className="contact-page-header__desc">
               Whether you are submitting an open paper, reporting an erratum, or exploring institutional indexing, our team responds to every inquiry.

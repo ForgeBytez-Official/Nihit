@@ -1,0 +1,277 @@
+{
+    "id": "Dey_2025_Phenology-and-yield-performances-of_jbau.v23i2.82580",
+    "genre": "agriculture",
+    "title": "Phenology and Yield Performances of HYV and Local Rice Cultivars during Boro and Aman Seasons in Haor Ecology of Sylhet",
+    "authors": [
+        {
+            "name": "Ranjan Kumar Dey^",
+            "role": "author",
+            "startingAuthor": true
+        },
+        {
+            "name": "Sultana Rajia Toma",
+            "role": "author"
+        },
+        {
+            "name": "Naimur Rahman",
+            "role": "author"
+        },
+        {
+            "name": "Mst. Shapna Khatun",
+            "role": "author"
+        },
+        {
+            "name": "Mst. Sayma Begum",
+            "role": "author"
+        },
+        {
+            "name": "Mozammel Hoque*",
+            "role": "author",
+            "corresponding": true
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Advanced Crop Science Lab, Department of Agronomy and Haor Agriculture, Sylhet Agricultural University",
+            "location": "Sylhet, Bangladesh"
+        }
+    ],
+    "year": 2025,
+    "publishedDate": "2025-06-30",
+    "doi": "https://doi.org/10.3329/jbau.v23i2.82580",
+    "doiCode": "10.3329/jbau.v23i2.82580",
+    "paperCode": "jbau.v23i2.82580",
+    "license": "CC-BY-4.0",
+    "keywords": [
+        "Flash flood",
+        "Phenology",
+        "Rice",
+        "Yield performance",
+        "Local cultivars"
+    ],
+    "abstract": "Rice is the principal staple crop, securing nutritional demand for more than half of the world's population. Due to unpredictable rainfall patterns, frequent flash floods, and higher acidity, rice production challenges are increasing day by day in Sylhet region of Bangladesh. A study was conducted in the haor area of Sylhet with 51 local and high yielding rice varieties (HYVs) in the Boro and Aman seasons. The experiment was arranged in randomized complete block design (RCBD) with three replications to observe phenology, yield characteristics, and yield of rice varieties. BRRI dhan85 (145.82 days), BRRI dhan84 (148.32 days), BRRI dhan81 (148.38 days), and local cultivars Tepi (128 days) and Rata (129 days) were short-duration Boro rice varieties. In contrast, BRRI dhan75 (117 days), BRRI dhan33 (122 days), BRRI dhan39 (126 days), and local cultivars Lalbinni (119.66 days) and Nazirshail (121 days) were short-duration Aman rice varieties. BRRI dhan29 (6.11 t ha¹), BRRI dhan28 (5.50 t ha¹), and BRRI dhan92 (5.50 t ha¹) showed maximum yield in Boro season, while BRRI dhan49 (4.59 t ha¹), BR22 (4.47 t ha¹), and BR11 (4.41 t ha¹) showed maximum yield in Aman season. BRRI Dhan85, Tepi, BRRI dhan39, and Nazirshail are short-duration and high-yielding rice varieties/cultivars among Boro HYVs, Boro local, Aman HYVs, and Aman local rice cultivars respectively. PCA revealed significant genetic variation where first three PCs accounted for 60% of total cumulative variability. PC1 and PC2 exhibited most of the variation (33% and 47% of the total cumulative variability). Cultivating these high yielding and short-duration rice could help to escape the impact of flash floods and increase the ultimate rice production in this region.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Importance of rice globally and in Bangladesh, average yield comparisons, and climate and soil constraints in Sylhet's haor basin including unpredictable rainfall, frequent flash floods, higher acidity, and poor soil fertility.",
+                "Role of short-duration and high-yielding rice varieties/cultivars in escaping flash floods, increasing cropping intensity, and boosting grain yield in flood-prone Sylhet."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and Methods",
+            "content": [
+                "Experimental site details in Chiknagul, Jaintapur Upazilla, Sylhet (AEZ 20), covering soil properties, climate, plot size, and spacing.",
+                "Plant materials evaluated across Boro (16 HYVs and 10 local cultivars) and Aman (13 HYVs and 12 local cultivars) seasons, RCBD design with three replications, fertilization and crop husbandry practices, phenological/growth/yield data collection, and statistical analysis in R (version 4.2.2) using LSD and PCA."
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results",
+            "subsections": [
+                {
+                    "number": "3.1",
+                    "subtitle": "Days to panicle initiation",
+                    "content": [
+                        "Comparison of days to panicle initiation (DPI) across Boro HYVs, Boro local cultivars, Aman HYVs, and Aman local cultivars.",
+                        {
+                            "type": "image",
+                            "src": "./fig-1-phenology-of-a-hyvs-in.png",
+                            "caption": "Fig. 1. Phenology of a) HYVs in Boro, b) Boro local, c) HYVs in Aman, and d) Aman local rice genotypes"
+                        }
+                    ]
+                },
+                {
+                    "number": "3.2",
+                    "subtitle": "Days to flowering",
+                    "content": [
+                        "Comparison of days to 50% flowering (DF) across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.3",
+                    "subtitle": "Days to maturity",
+                    "content": [
+                        "Comparison of days to 80% maturity (DM) across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.4",
+                    "subtitle": "Plant height",
+                    "content": [
+                        "Variation in plant height across Boro and Aman HYVs and local cultivars.",
+                        {
+                            "type": "image",
+                            "src": "./table-1-growth-and-yield-parameters.png",
+                            "caption": "Table 1. Growth and yield parameters of Boro HYVs"
+                        }
+                    ]
+                },
+                {
+                    "number": "3.5",
+                    "subtitle": "Effective tillers hill¹",
+                    "content": [
+                        "Variation in effective tillers per hill across Boro and Aman HYVs and local cultivars.",
+                        {
+                            "type": "image",
+                            "src": "./table-2-growth-and-yield-parameters.png",
+                            "caption": "Table 2. Growth and yield parameters of Boro local"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./table-3-growth-and-yield-parameters.png",
+                            "caption": "Table 3. Growth and yield parameters of Aman HYVs"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./table-4-growth-and-yield-parameters.png",
+                            "caption": "Table 4. Growth and yield parameters of Aman local"
+                        }
+                    ]
+                },
+                {
+                    "number": "3.6",
+                    "subtitle": "Non-effective tillers hill¹",
+                    "content": [
+                        "Variation in non-effective tillers per hill across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.7",
+                    "subtitle": "Panicle Length",
+                    "content": [
+                        "Variation in panicle length across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.8",
+                    "subtitle": "Filled grains panicle-1",
+                    "content": [
+                        "Variation in filled grains per panicle across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.9",
+                    "subtitle": "Number of unfilled grains panicle-1",
+                    "content": [
+                        "Variation in unfilled grains per panicle across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.10",
+                    "subtitle": "Thousand grain weight",
+                    "content": [
+                        "Variation in 1000-grain weight (TGW) across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.11",
+                    "subtitle": "Grain yield",
+                    "content": [
+                        "Comparison of grain yield across Boro HYVs, Boro local cultivars, Aman HYVs, and Aman local cultivars.",
+                        {
+                            "type": "image",
+                            "src": "./fig-2-grain-yield-of-a-hyvs-in.png",
+                            "caption": "Fig. 2. Grain yield of a) HYVs in Boro, b) Boro local, c) HYVs in Aman, and d) Aman local rice genotypes"
+                        }
+                    ]
+                },
+                {
+                    "number": "3.12",
+                    "subtitle": "Straw yield",
+                    "content": [
+                        "Comparison of straw yield across Boro and Aman HYVs and local cultivars."
+                    ]
+                },
+                {
+                    "number": "3.13",
+                    "subtitle": "Principle Component Analysis (PCA)",
+                    "content": [
+                        "Principal component analysis of 12 growth and yield traits across 51 rice genotypes, including PC loadings and score plot distribution.",
+                        {
+                            "type": "image",
+                            "src": "./table-5-component-loadings-of.png",
+                            "caption": "Table 5. Component loadings of selected growth and grain parameters of 51 rice landraces as determined by the PCA"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./fig-3-score-plot-of-selected.png",
+                            "caption": "Fig. 3. Score plot of selected growth and grain traits of 51 rice landraces as determined by the PCA. Traits having numerical variation were selected for PCA analysis"
+                        }
+                    ]
+                },
+                {
+                    "number": "3.14",
+                    "subtitle": "Analysis of Variance (ANOVA)",
+                    "content": [
+                        "Mean sum of squares (MSS) and F-test significance across genotypes, replications, and error for phenology, growth, and yield traits.",
+                        {
+                            "type": "image",
+                            "src": "./table-6a-anova-for-phenology.png",
+                            "caption": "Table 6a. ANOVA for phenology, growth, and yield components of Boro HYVs"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./table-6b-anova-for-phenology.png",
+                            "caption": "Table 6b. ANOVA for phenology, growth, and yield components of Boro local"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./table-6c-anova-for-phenology.png",
+                            "caption": "Table 6c. ANOVA for phenology, growth, and yield components of Aman HYVs"
+                        },
+                        {
+                            "type": "image",
+                            "src": "./table-6d-anova-for-phenology.png",
+                            "caption": "Table 6d. ANOVA for phenology, growth, and yield components of Aman local"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Discussion",
+            "content": [
+                "Interpretation of phenological duration, short-duration flash-flood escape and cropping intensity benefits, plant stature, panicle length, effective tillers, filled grains, TGW, grain yield performance, and PCA variability in comparison with previous studies.",
+                "Concluding summary highlighting short-duration, high-yielding Boro and Aman genotypes (BRRI dhan85, Tepi, BRRI dhan39, and Nazirshail) suited to Sylhet's haor ecosystem."
+            ]
+        },
+        {
+            "number": 5,
+            "title": "Acknowledgement",
+            "content": [
+                "Financial support from SAURES, Sylhet Agricultural University, and rice landraces provided by the Bangladesh Agricultural Development Corporation (BADC)."
+            ]
+        },
+        {
+            "number": 6,
+            "title": "Conflict of Interest",
+            "content": [
+                "No conflict of interest declared among the authors."
+            ]
+        },
+        {
+            "number": 7,
+            "title": "Ethical Standard",
+            "content": [
+                "Study conducted in accordance with ethical standards."
+            ]
+        },
+        {
+            "number": 8,
+            "title": "References",
+            "content": [
+                "Complete list of cited literature references."
+            ]
+        }
+    ],
+    "pdf": "129-140_82580.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Dey, R. K., Toma, S. R., Rahman, N., Khatun, M. S., Begum, M. S., & Hoque, M. (2025). Phenology and Yield Performances of HYV and Local Rice Cultivars during Boro and Aman Seasons in Haor Ecology of Sylhet. Journal of Bangladesh Agricultural University, 23(2), 129–140. https://doi.org/10.3329/jbau.v23i2.82580"
+    }
+}
