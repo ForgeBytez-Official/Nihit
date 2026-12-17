@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-react'
 import ContactForm from '../../containers/contact_form/ContactForm'
 import ContactFaq from '../../containers/contact_faq/ContactFaq'
 import { ScrollSection } from '../../lib/ScrollSection'
