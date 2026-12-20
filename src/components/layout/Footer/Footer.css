@@ -15,13 +15,12 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    color-mix(in srgb, var(--color-accent-1) 35%, transparent) 25%, 
-    color-mix(in srgb, var(--color-accent-2) 35%, transparent) 50%, 
-    color-mix(in srgb, var(--color-accent-3) 35%, transparent) 75%, 
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-accent-1) 35%, transparent) 25%,
+      color-mix(in srgb, var(--color-accent-2) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-accent-3) 35%, transparent) 75%,
+      transparent 100%);
 }
 
 .footer__grid {
@@ -66,6 +65,15 @@
   border-radius: 0.45rem;
   background: linear-gradient(135deg, var(--color-accent-1), var(--color-accent-3));
   position: relative;
+}
+
+.footer__brand-logo {
+  height: 90px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-top: -3rem;
+  margin-bottom: -1rem;
 }
 
 .footer__brand-title-group {
@@ -338,6 +346,18 @@
   color: var(--color-accent-1);
   border-color: var(--color-accent-1);
   background: color-mix(in srgb, var(--color-accent-1) 10%, transparent);
+}
+
+@media (max-width: 768px) {
+  .footer__brand {
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .footer__brand-logo {
+    height: 54px;
+    max-width: 70vw;
+  }
 }
 
 @media (max-width: 640px) {

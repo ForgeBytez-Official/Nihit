@@ -24,7 +24,7 @@ export function HomeHero() {
         <div className="home-hero__inner">
           <div className="home-hero__content">
             <h1 className="home-hero__title">
-              Bangladesh's very own <span className="home-hero__accent">Research Archive</span>, <br /> freely accessible to all.
+              Your very own <span className="home-hero__accent">Research Archive</span>, <br /> freely accessible to all.
             </h1>
 
             <p className="home-hero__description">

@@ -1,8 +1,30 @@
-/* 1. Font Imports (Fontshare) */
-@import url('https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600,700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap');
 @import 'lenis/dist/lenis.css';
+
+/* 1. Local Variable Fonts */
+@font-face {
+  font-family: 'Quilon';
+  src: url('./assets/fonts/Quilon/Quilon-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rowan';
+  src: url('./assets/fonts/Rowan/Rowan-Variable.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rowan';
+  src: url('./assets/fonts/Rowan/Rowan-VariableItalic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
 
 /* 2. Global Reset */
 * {
@@ -11,7 +33,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   overflow-x: clip;
   max-width: 100vw;
 }
@@ -58,9 +81,9 @@ html, body {
   --navbar-transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Font Scheme */
-  --font-title: 'Zodiak', serif;
-  --font-subtitle: 'General Sans', sans-serif;
-  --font-paragraph: 'Satoshi', sans-serif;
+  --font-title: 'Boska', serif;
+  --font-subtitle: 'Rowan', serif;
+  --font-paragraph: 'DM Serif Display', serif;
 
   /* Layout Constants */
   --navbar-height: 72px;
@@ -75,6 +98,7 @@ html, body {
 /* 4. Base Typography */
 body {
   font-family: var(--font-paragraph);
+  font-weight: 300;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -90,27 +114,33 @@ h4,
 h5,
 h6 {
   font-family: var(--font-title);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .subtitle {
   font-family: var(--font-subtitle);
   color: var(--text-muted);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
 }
 
 p {
   font-family: var(--font-paragraph);
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.7;
+  letter-spacing: 0.005em;
+  line-height: 1.72;
+  font-size: 1.04rem;
+  font-weight: 300;
+  letter-spacing: 0.012em;
+  line-height: 1.8;
 }
 
 /* 5. Utility Classes */

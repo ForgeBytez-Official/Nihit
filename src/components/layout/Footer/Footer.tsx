@@ -21,13 +21,12 @@ export function Footer() {
         <div className="footer__grid">
           {/* Column 1: Brand & Identity & Studio */}
           <div className="footer__brand-col">
-            <Link to="/" className="footer__brand">
-              <div className="footer__brand-title-group">
-                <span className="footer__brand-text">
-                  {SITE_INFO.name}<span className="footer__brand-dot">.</span>
-                </span>
-                <span className="footer__brand-tagline">{SITE_INFO.tagline}</span>
-              </div>
+            <Link to="/" className="footer__brand" aria-label="Nihit homepage">
+              <img
+                src="/brand-logo.png"
+                alt="Nihit — open research archive"
+                className="footer__brand-logo"
+              />
             </Link>
 
             <p className="footer__brand-desc">

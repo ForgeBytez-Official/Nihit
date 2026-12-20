@@ -14,9 +14,9 @@
   align-items: center;
   pointer-events: none;
   transition: top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity, top;
 }
 
@@ -34,7 +34,7 @@
   background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
   border: 1px solid color-mix(in srgb, var(--border-default) 85%, rgba(255, 255, 255, 0.6));
   border-radius: var(--radius-lg);
-  box-shadow: 
+  box-shadow:
     0 10px 30px -10px rgba(42, 35, 32, 0.08),
     0 1px 3px rgba(42, 35, 32, 0.03),
     0 0 0 1px rgba(255, 255, 255, 0.8) inset;
@@ -67,7 +67,7 @@
   background: color-mix(in srgb, var(--bg-surface) 97%, transparent);
   border: 1px solid color-mix(in srgb, var(--border-default) 90%, rgba(255, 255, 255, 0.65));
   border-radius: var(--radius-pill);
-  box-shadow: 
+  box-shadow:
     0 16px 40px -10px rgba(42, 35, 32, 0.14),
     0 4px 14px -2px rgba(42, 35, 32, 0.05),
     0 0 0 1px rgba(255, 255, 255, 0.85) inset;
@@ -107,10 +107,10 @@
 .navbar-container {
   pointer-events: auto;
   transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              background 0.3s ease,
-              border-color 0.3s ease,
-              box-shadow 0.3s ease,
-              opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   z-index: 2;
 }
@@ -122,7 +122,7 @@
   justify-content: space-between;
   gap: 1rem;
   transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ---- Left: Brand ---- */
@@ -169,8 +169,7 @@
   position: absolute;
   inset: 0.4rem;
   border-radius: 0.25rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z'/%3E%3Cpath d='M6 6h10'/%3E%3Cpath d='M6 10h10'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z'/%3E%3Cpath d='M6 6h10'/%3E%3Cpath d='M6 10h10'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.98;
 }
 
@@ -186,6 +185,23 @@
 
 .navbar__brand:hover .navbar__brand-glow {
   opacity: 1;
+}
+
+.navbar__brand-logo {
+  height: 90px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease, opacity 0.2s ease;
+}
+
+.navbar__brand:hover .navbar__brand-logo {
+  transform: translateY(-1px) scale(1.02);
+  filter: drop-shadow(0 4px 10px rgba(42, 35, 32, 0.12));
+}
+
+.navbar__brand:active .navbar__brand-logo {
+  transform: scale(0.98);
 }
 
 .navbar__brand-title-group {
@@ -252,10 +268,12 @@
     transform: scale(0.9);
     opacity: 0.8;
   }
+
   60% {
     transform: scale(2.2);
     opacity: 0;
   }
+
   100% {
     transform: scale(2.2);
     opacity: 0;
@@ -373,7 +391,7 @@
   font-family: inherit;
   font-weight: 700;
   color: var(--text-muted);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 /* Contact Us Button: Warm terracotta with ochre accent gradient */
@@ -389,12 +407,12 @@
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 
+  box-shadow:
     0 4px 14px -3px color-mix(in srgb, var(--color-accent-1) 45%, transparent),
     0 0 0 1px rgba(255, 255, 255, 0.25) inset;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.2s ease;
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease;
 }
 
 @media (min-width: 580px) {
@@ -405,7 +423,7 @@
 
 .navbar__contact-btn:hover {
   transform: translateY(-1.5px);
-  box-shadow: 
+  box-shadow:
     0 6px 18px -3px color-mix(in srgb, var(--color-accent-1) 60%, transparent),
     0 0 0 1px rgba(255, 255, 255, 0.35) inset;
   filter: brightness(1.06);
@@ -466,7 +484,7 @@
   border-radius: 999px;
   background-color: var(--text-primary);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.2s ease;
+    background-color 0.2s ease;
 }
 
 .navbar__hamburger::before,
@@ -480,8 +498,8 @@
   background-color: var(--text-primary);
   content: '';
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.2s ease;
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
 
 .navbar__hamburger::before {
@@ -587,8 +605,8 @@
   margin-top: 0.4rem;
   pointer-events: none;
   transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .navbar-subbar__left {
@@ -635,6 +653,11 @@
   .navbar-wrapper--scrolled .navbar__inner {
     height: 48px;
     padding: 0 0.85rem;
+  }
+
+  .navbar__brand-logo {
+    height: 42px;
+    max-width: 58vw;
   }
 
   .navbar__brand-text {

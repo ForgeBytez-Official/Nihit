@@ -116,16 +116,11 @@ export function Navbar() {
         <div className="navbar__inner">
           {/* Left: Brand name */}
           <Link to="/" className="navbar__brand" aria-label="Nihit homepage">
-            <div className="navbar__brand-title-group">
-              <span className="navbar__brand-text">
-                Nihit
-                <span className="navbar__brand-dot">.</span>
-              </span>
-              <span className="navbar__brand-tagline-wrap">
-                <span className="navbar__brand-pulse" title="Archive Live & Active" />
-                <span className="navbar__brand-tagline">BD based research archive</span>
-              </span>
-            </div>
+            <img
+              src="/brand-logo.png"
+              alt="Nihit — open research archive"
+              className="navbar__brand-logo"
+            />
           </Link>
 
           {/* Center: Clean page links without sub-links on hover */}
