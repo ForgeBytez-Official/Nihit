@@ -1,5 +1,5 @@
-# Nihit — Open-Access Research Archive
-# Nihit — BD Based Research Archive
+# Nihit — Open Research Archive
+
 
 **Nihit** is a digital archive for BD research papers
 Developed by **[forgebytez Studio](https://forgebytez.pages.dev)**, Chittagong.

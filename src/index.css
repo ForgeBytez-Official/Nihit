@@ -1,26 +1,49 @@
-@import url('https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap');
 @import 'lenis/dist/lenis.css';
 
 /* 1. Local Variable Fonts */
 @font-face {
-  font-family: 'Quilon';
-  src: url('./assets/fonts/Quilon/Quilon-Variable.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rowan';
-  src: url('./assets/fonts/Rowan/Rowan-Variable.woff2') format('woff2');
+  font-family: 'Gambetta';
+  src: url('./assets/fonts/Gambetta/Gambetta-Variable.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Rowan';
-  src: url('./assets/fonts/Rowan/Rowan-VariableItalic.woff2') format('woff2');
+  font-family: 'Gambetta';
+  src: url('./assets/fonts/Gambetta/Gambetta-VariableItalic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sora';
+  src: url('./assets/fonts/Sora/Sora-Variable.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sora';
+  src: url('./assets/fonts/Sora/Sora-VariableItalic.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Erode';
+  src: url('./assets/fonts/Erode/Erode-Variable.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Erode';
+  src: url('./assets/fonts/Erode/Erode-VariableItalic.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
@@ -81,9 +104,9 @@ body {
   --navbar-transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Font Scheme */
-  --font-title: 'Boska', serif;
-  --font-subtitle: 'Rowan', serif;
-  --font-paragraph: 'DM Serif Display', serif;
+  --font-title: 'Gambetta', serif;
+  --font-subtitle: 'Sora', sans-serif;
+  --font-paragraph: 'Erode', serif;
 
   /* Layout Constants */
   --navbar-height: 72px;
@@ -98,7 +121,7 @@ body {
 /* 4. Base Typography */
 body {
   font-family: var(--font-paragraph);
-  font-weight: 300;
+  font-weight: 450;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -134,11 +157,10 @@ p {
   font-family: var(--font-paragraph);
   color: var(--text-muted);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 450;
   letter-spacing: 0.005em;
   line-height: 1.72;
   font-size: 1.04rem;
-  font-weight: 300;
   letter-spacing: 0.012em;
   line-height: 1.8;
 }

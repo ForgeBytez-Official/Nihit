@@ -111,6 +111,13 @@
 }
 
 @media (max-width: 1023px) {
+  .library-page .container {
+    width: 100%;
+    padding-left: 2.75rem;
+    padding-right: 1.25rem;
+    box-sizing: border-box;
+  }
+
   .library-layout {
     display: block;
   }
@@ -577,6 +584,11 @@
 }
 
 @media (max-width: 640px) {
+  .library-page .container {
+    padding-left: 2.5rem;
+    padding-right: 1rem;
+  }
+
   .library-page {
     padding: 1.5rem 0 3.5rem;
   }

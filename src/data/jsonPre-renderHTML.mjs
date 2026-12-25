@@ -10,7 +10,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '../..')
 const INPUT_DIR = path.resolve(process.argv[2] || path.join(PROJECT_ROOT, 'src/data/research_papers'))
 const DIST_DIR = path.resolve(process.argv[3] || path.join(PROJECT_ROOT, 'dist'))
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html')
-const SITE_ORIGIN = (process.env.SITE_URL || '').trim().replace(/\/+$/, '')
+const SITE_ORIGIN = (process.env.SITE_URL || 'https://nihit.pages.dev').trim().replace(/\/+$/, '')
 
 const IGNORED_FILENAMES = new Set([
   'sample.json',
@@ -47,10 +47,35 @@ function cleanAuthorName(rawName) {
     .trim()
 }
 
-function truncateText(text, maxLen = 160) {
+function truncateDescription(text, maxLen = 160) {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim()
   if (clean.length <= maxLen) return clean
-  return `${clean.slice(0, maxLen - 3).trimEnd()}...`
+  const slice = clean.slice(0, maxLen)
+  const lastSentence = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '))
+  if (lastSentence > 60) {
+    return slice.slice(0, lastSentence + 1).trim()
+  }
+  const lastSpace = slice.lastIndexOf(' ')
+  return (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-]+$/, '').trim()
+}
+
+function formatScholarDate(rawDate) {
+  const s = String(rawDate ?? '').trim()
+  if (!s) return ''
+  return s.replaceAll('-', '/')
+}
+
+function findBuiltPdfUrl(paperDir, paperId) {
+  const assetsDir = path.join(DIST_DIR, 'assets')
+  if (!fs.existsSync(assetsDir)) return ''
+  const pdfFiles = fs.existsSync(paperDir)
+    ? fs.readdirSync(paperDir).filter(f => f.toLowerCase().endsWith('.pdf'))
+    : []
+  if (pdfFiles.length === 0) return ''
+  const baseName = pdfFiles[0].replace(/\.pdf$/i, '')
+  const builtAssets = fs.readdirSync(assetsDir)
+  const match = builtAssets.find(f => f.endsWith('.pdf') && (f.startsWith(`${baseName}-`) || f === `${baseName}.pdf` || f.includes(paperId)))
+  return match ? `${SITE_ORIGIN}/assets/${encodeURIComponent(match)}` : ''
 }
 
 function collectJsonFiles(dir, out = []) {
@@ -97,10 +122,10 @@ function extractParagraphs(content) {
   return paragraphs
 }
 
-function buildHeadTags(paper, routePath) {
+function buildHeadTags(paper, routePath, paperDir) {
   const titleText = `${paper.title} | Nihit`
   const descriptionSource = paper.abstract || `${paper.title} — archived on Nihit.`
-  const description = truncateText(descriptionSource, 160)
+  const description = truncateDescription(descriptionSource, 160)
   const canonicalUrl = SITE_ORIGIN ? `${SITE_ORIGIN}${routePath}` : ''
   const authors = Array.isArray(paper.authors)
     ? paper.authors.map(a => cleanAuthorName(typeof a === 'string' ? a : a?.name)).filter(Boolean)
@@ -128,14 +153,15 @@ function buildHeadTags(paper, routePath) {
     tags.push(`<meta name="citation_author" content="${escapeHtml(author)}" />`)
   }
 
-  const pubDate = paper.publishedDate || (paper.year ? String(paper.year) : '')
+  const pubDate = formatScholarDate(paper.publishedDate || (paper.year ? String(paper.year) : ''))
   if (pubDate) {
     tags.push(`<meta name="citation_publication_date" content="${escapeHtml(pubDate)}" />`)
   }
 
   const doi = paper.doi || paper.doiCode
   if (typeof doi === 'string' && doi.trim()) {
-    tags.push(`<meta name="citation_doi" content="${escapeHtml(doi.trim())}" />`)
+    const normalizedDoi = doi.trim().replace(/^https?:\/\/doi\.org\//i, '')
+    tags.push(`<meta name="citation_doi" content="${escapeHtml(normalizedDoi)}" />`)
   }
 
   if (typeof paper.journal === 'string' && paper.journal.trim()) {
@@ -152,8 +178,12 @@ function buildHeadTags(paper, routePath) {
     if (first) tags.push(`<meta name="citation_firstpage" content="${escapeHtml(first)}" />`)
     if (last) tags.push(`<meta name="citation_lastpage" content="${escapeHtml(last)}" />`)
   }
-  if (typeof paper.pdf === 'string' && /^https?:\/\//i.test(paper.pdf.trim())) {
-    tags.push(`<meta name="citation_pdf_url" content="${escapeHtml(paper.pdf.trim())}" />`)
+  const pdfUrl =
+    typeof paper.pdf === 'string' && /^https?:\/\//i.test(paper.pdf.trim())
+      ? paper.pdf.trim()
+      : findBuiltPdfUrl(paperDir, paper.id)
+  if (pdfUrl) {
+    tags.push(`<meta name="citation_pdf_url" content="${escapeHtml(pdfUrl)}" />`)
   }
 
   const jsonLd = {
@@ -276,7 +306,7 @@ function main() {
     seenIds.add(paperId)
 
     const routePath = `/library/${encodeURIComponent(paperId)}`
-    const { titleText, headTags } = buildHeadTags(parsed, routePath)
+    const { titleText, headTags } = buildHeadTags(parsed, routePath, path.dirname(filePath))
     const bodyHtml = buildCrawlableBody(parsed)
 
     let html = templateHtml.replace(

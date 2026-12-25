@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { Maximize2 } from 'lucide-react'
 import './DeepFocusMode.css'
 
@@ -7,7 +8,8 @@ interface DeepFocusModeExitTabProps {
 }
 
 export const DeepFocusModeExitTab: React.FC<DeepFocusModeExitTabProps> = ({ onExit }) => {
-  return (
+  if (typeof document === 'undefined') return null
+  return createPortal(
     <button
       type="button"
       onClick={onExit}
@@ -19,9 +21,9 @@ export const DeepFocusModeExitTab: React.FC<DeepFocusModeExitTabProps> = ({ onEx
         <Maximize2 size={15} />
       </span>
       <span className="deep-focus-exit-tab__label">Exit Deep Focus</span>
-    </button>
+    </button>,
+    document.body,
   )
 }
 
 export default DeepFocusModeExitTab
-

@@ -135,16 +135,14 @@ export default function FocusedPaper() {
       document.body.classList.remove('deep-focus-active')
       document.body.classList.remove('deep-focus-scrolled-down')
     }
-    setIsFocusedMode(prev => {
-      const next = !prev
-      if (next) {
-        showNotification('Focus Mode enabled', 'mode')
-      } else {
-        showNotification('Focus Mode disabled', 'info')
-      }
-      return next
-    })
-  }, [isDeepFocus, showNotification])
+    const next = !isFocusedMode
+    setIsFocusedMode(next)
+    if (next) {
+      showNotification('Focus Mode enabled', 'mode')
+    } else {
+      showNotification('Focus Mode disabled', 'info')
+    }
+  }, [isDeepFocus, isFocusedMode, showNotification])
 
   // Listen for native ESC or fullscreen exit
   useEffect(() => {

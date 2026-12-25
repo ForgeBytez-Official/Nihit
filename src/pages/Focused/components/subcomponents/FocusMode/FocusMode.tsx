@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { Eye } from 'lucide-react'
 import './FocusMode.css'
 
@@ -7,7 +8,8 @@ interface FocusModeExitTabProps {
 }
 
 export const FocusModeExitTab: React.FC<FocusModeExitTabProps> = ({ onExit }) => {
-  return (
+  if (typeof document === 'undefined') return null
+  return createPortal(
     <button
       type="button"
       onClick={onExit}
@@ -19,9 +21,9 @@ export const FocusModeExitTab: React.FC<FocusModeExitTabProps> = ({ onExit }) =>
         <Eye size={15} />
       </span>
       <span className="focus-mode-exit-tab__label">Exit Focus</span>
-    </button>
+    </button>,
+    document.body,
   )
 }
 
 export default FocusModeExitTab
-
