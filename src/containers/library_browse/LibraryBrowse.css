@@ -548,38 +548,83 @@
   border-radius: var(--radius-pill);
 }
 
-/* Horizontal side-by-side cards row for this genre */
+/* Horizontal side-by-side cards rows for this genre:
+   - <= 4 cards: single flex row so 2-3 cards expand gracefully and 4 cards sit at balanced width
+   - 5-8 cards: row 1 has 4 cards, row 2 has remaining cards aligned to the 4-column width
+   - > 8 cards: both rows extend to the right and scroll together horizontally */
+.library-genre-row__item:nth-child(even) .paper-card {
+  border-radius: 6px 20px 6px 20px;
+}
+
+.library-genre-row__item:nth-child(even) .paper-card:hover {
+  border-radius: 14px;
+}
+
+.library-genre-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.75rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.library-genre-rows--overflow {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+}
+
 .library-genre-row {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1.15rem;
   width: 100%;
 }
 
 .library-genre-row__item {
-  flex: 1 1 240px;
-  max-width: 320px;
-  min-width: 220px;
+  flex: 1 1 0%;
+  min-width: 195px;
   display: flex;
+  scroll-snap-align: start;
+}
+
+.library-genre-rows--overflow .library-genre-row__item {
+  flex: 0 0 clamp(240px, calc((100% - 3rem) / 4), 310px);
 }
 
 .library-genre-row__item .paper-card {
   width: 100%;
 }
 
-@media (min-width: 769px) and (max-width: 1023px) {
+@media (max-width: 1024px) {
   .library-genre-row__item {
-    flex: 1 1 calc(50% - 0.5rem);
-    max-width: calc(50% - 0.5rem);
+    min-width: 220px;
   }
 }
 
 @media (max-width: 768px) {
+  .library-genre-row__item:nth-child(even) .paper-card {
+  border-radius: 6px 20px 6px 20px;
+}
+
+.library-genre-row__item:nth-child(even) .paper-card:hover {
+  border-radius: 14px;
+}
+
+.library-genre-rows {
+    padding-right: 1rem;
+  }
+
+  .library-genre-rows--overflow .library-genre-row__item,
   .library-genre-row__item {
-    max-width: 100%;
-    flex: 1 1 100%;
-    min-width: 0;
+    flex: 0 0 80vw !important;
+    max-width: 320px;
+    min-width: 240px;
   }
 }
 
