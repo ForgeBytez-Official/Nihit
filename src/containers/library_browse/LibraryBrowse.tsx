@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useRef, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { animFadeUp } from '../../lib/animations'
@@ -45,6 +45,50 @@ function getGenreRowLayout(papers: Paper[], genreIndex: number) {
   }
 
   return { isOverflowing, rows, getCardFlex }
+}
+
+function GenreRowsContainer({
+  isOverflowing,
+  children,
+}: {
+  isOverflowing: boolean
+  children: React.ReactNode
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+
+    const update = () => {
+      setCanScrollLeft(el.scrollLeft > 4)
+      setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+    }
+
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      ro.disconnect()
+    }
+  }, [children])
+
+  return (
+    <div
+      className={`library-genre-rows-wrap ${canScrollLeft ? 'has-scroll-left' : ''} ${canScrollRight ? 'has-scroll-right' : ''}`}
+    >
+      <div
+        ref={scrollRef}
+        className={`library-genre-rows ${isOverflowing ? 'library-genre-rows--overflow' : ''}`}
+      >
+        {children}
+      </div>
+    </div>
+  )
 }
 
 export function LibraryBrowse() {
@@ -853,7 +897,7 @@ export function LibraryBrowse() {
                       </div>
                     </div>
 
-                    <div className={`library-genre-rows ${isOverflowing ? 'library-genre-rows--overflow' : ''}`}>
+                    <GenreRowsContainer isOverflowing={isOverflowing}>
                       {rows.map((rowPapers, rowIdx) => (
                         <div key={rowIdx} className="library-genre-row">
                           {rowPapers.map((paper, cardIdx) => {
@@ -870,7 +914,7 @@ export function LibraryBrowse() {
                           })}
                         </div>
                       ))}
-                    </div>
+                    </GenreRowsContainer>
                   </ScrollSection>
                 )
               })

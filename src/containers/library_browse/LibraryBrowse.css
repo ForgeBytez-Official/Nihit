@@ -560,6 +560,49 @@
   border-radius: 14px;
 }
 
+.library-genre-rows-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.library-genre-rows-wrap::before,
+.library-genre-rows-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0.75rem;
+  width: 48px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.library-genre-rows-wrap::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-primary) 0%,
+    color-mix(in srgb, var(--bg-primary) 75%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+.library-genre-rows-wrap::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--bg-primary) 0%,
+    color-mix(in srgb, var(--bg-primary) 75%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+.library-genre-rows-wrap.has-scroll-left::before,
+.library-genre-rows-wrap.has-scroll-right::after {
+  opacity: 1;
+}
+
 .library-genre-rows {
   display: flex;
   flex-direction: column;
@@ -570,11 +613,6 @@
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
-}
-
-.library-genre-rows--overflow {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
 }
 
 .library-genre-row {
