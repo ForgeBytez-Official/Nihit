@@ -63,7 +63,18 @@
   box-shadow: 0 16px 36px -8px color-mix(in srgb, var(--color-accent-1) 18%, transparent);
 }
 
+.nihit-card:nth-child(2) .about-pillar-icon {
+  color: var(--color-accent-2);
+}
+.nihit-card:nth-child(3) .about-pillar-icon {
+  color: var(--color-accent-3);
+}
+.nihit-card:nth-child(4) .about-pillar-icon {
+  color: var(--color-accent-1);
+}
+
 .about-pillar-icon {
+  color: var(--color-accent-1);
   width: 3.25rem;
   height: 3.25rem;
   border-radius: var(--radius-md);

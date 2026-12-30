@@ -97,7 +97,7 @@ body {
 
   /* Navbar */
   --navbar-max-width: 1180px;
-  --navbar-radius: 20px;
+  --navbar-radius: 22px 6px 22px 6px;
   --navbar-pad-y: 0.5rem;
   --navbar-pad-x: 1.5rem;
   --navbar-hide-offset: 78px;
@@ -111,10 +111,10 @@ body {
   /* Layout Constants */
   --navbar-height: 72px;
   --container-max-width: 1440px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 9999px;
+  --radius-sm: 10px 3px 10px 3px;
+  --radius-md: 16px 5px 16px 5px;
+  --radius-lg: 22px 6px 22px 6px;
+  --radius-pill: 14px 4px 14px 4px;
   --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

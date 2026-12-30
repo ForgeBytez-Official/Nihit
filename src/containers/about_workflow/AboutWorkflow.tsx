@@ -1,3 +1,4 @@
+import { CardDesign, CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import './AboutWorkflow.css'
 
 export function AboutWorkflow() {
@@ -35,15 +36,18 @@ export function AboutWorkflow() {
           </p>
         </div>
 
-        <div className="about-workflow-grid">
-          {workflowSteps.map((s, idx) => (
-            <div key={idx} className="about-workflow-card">
+        <CardGrid
+          items={workflowSteps}
+          maxPerRow={2}
+          asymmetric={false}
+          renderItem={(s, cornerRadius) => (
+            <CardDesign cornerRadius={cornerRadius} className="about-workflow-card">
               <span className="about-workflow-num">{s.step}</span>
               <h4 className="about-workflow-title">{s.title}</h4>
               <p className="about-workflow-desc">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+            </CardDesign>
+          )}
+        />
       </div>
     </section>
   )

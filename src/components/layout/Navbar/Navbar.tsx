@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { getButtonCornerRadius } from '../elements_design/ElementsDesign'
 import { cn } from '../../../lib/utils'
 import {
   Send,
@@ -125,8 +126,14 @@ export function Navbar() {
 
           {/* Center: Clean page links without sub-links on hover */}
           <nav className="navbar__nav" aria-label="Main Navigation">
-            {navItems.map(item => {
+            {navItems.map((item, idx) => {
               const active = isActive(item.to, item.exact)
+              const activeRadius =
+                idx === 0 || idx === navItems.length - 1
+                  ? getButtonCornerRadius(0, idx, navItems.length, 1)
+                  : idx % 2 === 1
+                    ? '16px 5px 16px 5px'
+                    : '5px 16px 5px 16px'
 
               return (
                 <div key={item.id} className="navbar__item-wrapper">
@@ -141,6 +148,8 @@ export function Navbar() {
                       <motion.span
                         layoutId="nav-active-pill"
                         className="navbar__link-active-pill"
+                        style={{ borderRadius: activeRadius }}
+                        animate={{ borderRadius: activeRadius }}
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}

@@ -64,6 +64,11 @@
 
 /* Individual Tag Chip */
 .search-tag-chip {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+.search-tag-chip:hover {
+  border-radius: 12px !important;
+  transform: translateY(-1px);
   display: flex;
   align-items: center;
   gap: 0.65rem;

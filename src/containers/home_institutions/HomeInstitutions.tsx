@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Building2, Globe2, ExternalLink } from 'lucide-react'
+import { CardDesign } from '../../components/layout/elements_design/ElementsDesign'
 import './HomeInstitutions.css'
 
 export function HomeInstitutions() {
@@ -32,7 +33,7 @@ export function HomeInstitutions() {
           </div>
 
           <div className="home-institutions-cta">
-            <div className="home-institutions-cta-card">
+            <CardDesign className="home-institutions-cta-card">
               <Globe2 size={32} className="text-[var(--color-accent-2)]" />
               <h4>Collaborate with your Research</h4>
               <p>Have an paper you want to contribute with?</p>
@@ -40,7 +41,7 @@ export function HomeInstitutions() {
                 <span>Get in touch with the Nihit team</span>
                 <ExternalLink size={14} />
               </Link>
-            </div>
+            </CardDesign>
           </div>
         </div>
       </div>

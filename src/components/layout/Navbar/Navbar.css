@@ -333,7 +333,7 @@
 .navbar__link-active-pill {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-pill);
+  transition: border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent-1) 12%, transparent), color-mix(in srgb, var(--color-accent-2) 12%, transparent));
   border: 1px solid color-mix(in srgb, var(--color-accent-2) 25%, transparent);
   box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--color-accent-2) 20%, transparent);
@@ -423,6 +423,7 @@
 
 .navbar__contact-btn:hover {
   transform: translateY(-1.5px);
+  border-radius: 12px;
   box-shadow:
     0 6px 18px -3px color-mix(in srgb, var(--color-accent-1) 60%, transparent),
     0 0 0 1px rgba(255, 255, 255, 0.35) inset;

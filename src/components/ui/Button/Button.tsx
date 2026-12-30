@@ -1,15 +1,13 @@
 import { type ReactNode } from 'react'
 import { cn } from '../../../lib/utils'
-import './Button.css'
-
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
-type Size = 'sm' | 'md' | 'lg'
+import { ButtonDesign, type ButtonDesignVariant, type ButtonDesignSize } from '../../layout/elements_design/ElementsDesign'
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: Variant
-  size?: Size
+  variant?: ButtonDesignVariant
+  size?: ButtonDesignSize
   leftIcon?: ReactNode
   rightIcon?: ReactNode
+  cornerRadius?: string
 }
 
 export function Button({
@@ -17,24 +15,23 @@ export function Button({
   size = 'md',
   leftIcon,
   rightIcon,
+  cornerRadius,
   className,
   children,
   ...props
 }: ButtonProps) {
   return (
-    <button
-      className={cn(
-        'btn',
-        `btn--${variant}`,
-        `btn--${size}`,
-        className,
-      )}
+    <ButtonDesign
+      variant={variant}
+      size={size}
+      leftIcon={leftIcon}
+      rightIcon={rightIcon}
+      cornerRadius={cornerRadius}
+      className={cn(className)}
       {...props}
     >
-      {leftIcon}
       {children}
-      {rightIcon}
-    </button>
+    </ButtonDesign>
   )
 }
 

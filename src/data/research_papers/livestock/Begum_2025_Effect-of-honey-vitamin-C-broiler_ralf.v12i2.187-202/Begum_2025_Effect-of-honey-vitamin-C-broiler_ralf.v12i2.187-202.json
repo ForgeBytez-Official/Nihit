@@ -1,0 +1,126 @@
+{
+    "id": "Begum_2025_Effect-of-honey-vitamin-C-broiler_ralf.v12i2.187-202",
+    "genre": "livestock",
+    "title": "Effect of Honey and Vitamin C on Growth and Carcass Traits of Broiler Chicken During Summer Season",
+    "authors": [
+        {
+            "name": "Most. Saba Begum",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Tahera Yeasmin Bithi",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Mst. Afroja Khatun",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Md. Rafiul Islam",
+            "role": "author",
+            "corresponding": true
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Dairy and Poultry Science, Hajee Mohammad Danesh Science and Technology University",
+            "location": "Dinajpur, Bangladesh"
+        },
+        {
+            "name": "Rural Development Academy (RDA)",
+            "location": "Gopalganj, Bangladesh"
+        }
+    ],
+    "year": 2025,
+    "publishedDate": "2025-08-31",
+    "doi": "10.3329/ralf.v12i2.84207",
+    "doiCode": "ralf.v12i2.84207",
+    "paperCode": "ralf.v12i2.187-202",
+    "license": "CC BY 4.0",
+    "keywords": [
+        "honey",
+        "vitamin C",
+        "chicken"
+    ],
+    "abstract": "A study was undertaken to investigate the dietary effect of different levels of honey and vitamin C on growth performance and carcass traits of commercial broilers. The study was conducted at the poultry farm of HSTU, Dinajpur during the period from 26 April to 23 May, 2018. A total of 96-day-old broiler chicks (Cobb 500) were randomly and equally distributed to 4 treatments having 3 replicates of 8 birds each. The birds were grouped as T0, T1, T2, and T3 groups with ordinary water (control), 2.5 ml honey/L of drinking water, 5 ml honey/L of drinking water, and 125 mg vitamin C/L of drinking water, respectively. Body weight gains, Feed Conversion Ratio (FCR), mortality (%), and meat yield traits were recorded. Feed intake (g/bird) was almost similar (P>0.05) among the dietary treatment groups. Body weight gain (g) and FCR were significantly (P<0.05) differed among the dietary treatment groups. The highest body weight gain (g) was significantly (P<0.05) higher in T2 (1659.02g±6.92), followed by T1 (1630.75g±8.40), T3 (1595.10g±9.50) and T0 (1468.01g±5.40), respectively. The lowest FCR was found in T2 (1.35±0.00) and the highest FCR in T0 (1.48±0.01), the intermediate in T1 (1.36±0.01) and T3 (1.39±0.01), respectively. It was found that there was significant (P<0.05) difference among the dietary treatment groups in the case of live weight (g), carcass weight (g), dressing percentage (%), breast weight (g), thigh weight (g), liver weight (g), but there was almost similar (P>0.05) in case of different body part's weight. Based on the result, it could be concluded that 5ml of honey/L of drinking water can be used in broiler diet as a growth promoter, and it may also serve as an antioxidant during stress conditions.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Heat stress in tropical poultry production reduces growth and feed efficiency, motivating evaluation of natural drinking-water additives such as honey and vitamin C as alternatives to antibiotic growth promoters."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and Methods",
+            "content": [
+                "Ninety-six Cobb 500 broilers were allocated across four drinking-water treatments (T0 control, T1 2.5 mL honey/L, T2 5 mL honey/L, T3 125 mg vitamin C/L) over 28 days at HSTU, Dinajpur (26 April–23 May 2018).",
+                {
+                    "type": "image",
+                    "src": "./table-1-layout-showing-distribution-of-experimental-broilers.png",
+                    "caption": "Table 1. Layout showing the distribution of experimental broilers"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-2-calculated-composition-of-experimental-diets.png",
+                    "caption": "Table 2. Calculated composition of experimental diets"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-3-applied-vaccination-program.png",
+                    "caption": "Table 3. Applied vaccination program"
+                },
+                {
+                    "type": "image",
+                    "src": "./fig-1-various-parts-of-dressed-carcass-weight.png",
+                    "caption": "Figure 1. Various parts of dressed carcass weight"
+                }
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results and Discussion",
+            "content": [
+                "T2 (5 mL honey/L) achieved the highest cumulative weight gain (1659.02 g) and best FCR (1.35) with zero mortality across all groups, while feed intake did not differ significantly.",
+                {
+                    "type": "image",
+                    "src": "./table-4-effect-of-honey-and-vitamin-c-on-body-weight-gain.png",
+                    "caption": "Table 4. Effect of honey and vitamin C on body weight gain (g) and mortality in different dietary treatment groups of broilers"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-5-feed-intakes-in-different-dietary-treatment-groups.png",
+                    "caption": "Table 5. Feed intakes (g) in different dietary treatment groups at different ages of birds"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-6-feed-conversion-ratio-of-different-dietary-treatment-groups.png",
+                    "caption": "Table 6. Feed Conversion Ratio (wt gain/feed intake) of different birds of different dietary treatment groups"
+                },
+                "Live weight, carcass weight, dressing percentage, breast weight, thigh weight, and liver weight differed significantly among treatments, with T2 highest for edible carcass traits.",
+                {
+                    "type": "image",
+                    "src": "./table-7-meat-yield-traits-of-broilers.png",
+                    "caption": "Table 7. Meat yield traits of broilers of different dietary treatment groups (g)"
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Conclusion",
+            "content": [
+                "Supplementing 5 mL honey/L of drinking water improves growth, FCR, and carcass traits in summer-reared broilers and serves as a practical antioxidant growth promoter."
+            ]
+        }
+    ],
+    "pdf": "paper.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Begum, M. S., Bithi, T. Y., Khatun, M. A., & Islam, M. R. (2025). Effect of Honey and Vitamin C on Growth and Carcass Traits of Broiler Chicken During Summer Season. Research in Agriculture, Livestock and Fisheries, 12(2), 187-202. https://doi.org/10.3329/ralf.v12i2.84207"
+    }
+}

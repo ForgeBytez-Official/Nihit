@@ -1,10 +1,10 @@
-import { useMemo, useState, useRef, useEffect } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { animFadeUp } from '../../lib/animations'
 import { getAllPapers, getGenres } from '../../data/research_papers/researchPapers'
 import { PaperCard } from '../../components/ui/PaperCard/PaperCard'
-import type { Paper } from '../../lib/paperTypes'
+import { CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import { ScrollSection } from '../../lib/ScrollSection'
 import {
   Filter,
@@ -19,77 +19,6 @@ import {
 import { getGenreIcon } from '../../lib/genreIcons'
 import { KeywordPill } from '../../components/ui/KeywordPill/KeywordPill'
 import './LibraryBrowse.css'
-
-/**
- * Computes row splits and artistic flex-grow weights for a genre's cards.
- * - <= 4 cards: single row, cards expand with subtle editorial asymmetry
- * - 5-8 cards: 4 in row 1, remaining in row 2 (row 2 also expands to fill the row)
- * - > 8 cards: split evenly across 2 rows that scroll horizontally to the right
- */
-function getGenreRowLayout(papers: Paper[], genreIndex: number) {
-  const isOverflowing = papers.length > 8
-  const splitAt = isOverflowing ? Math.ceil(papers.length / 2) : 4
-  const rows = [papers.slice(0, splitAt), papers.slice(splitAt)].filter(r => r.length > 0)
-
-  const getCardFlex = (rowLength: number, rowIdx: number, cardIdx: number): number | undefined => {
-    if (isOverflowing || rowLength >= 4) return undefined
-    if (rowLength === 2) {
-      const flip = (genreIndex + rowIdx) % 2 === 1
-      return cardIdx === (flip ? 1 : 0) ? 1.35 : 1
-    }
-    if (rowLength === 3) {
-      const wideIdx = (genreIndex + rowIdx) % 3
-      return cardIdx === wideIdx ? 1.3 : 1
-    }
-    return 1
-  }
-
-  return { isOverflowing, rows, getCardFlex }
-}
-
-function GenreRowsContainer({
-  isOverflowing,
-  children,
-}: {
-  isOverflowing: boolean
-  children: React.ReactNode
-}) {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(false)
-
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-
-    const update = () => {
-      setCanScrollLeft(el.scrollLeft > 4)
-      setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
-    }
-
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    return () => {
-      el.removeEventListener('scroll', update)
-      ro.disconnect()
-    }
-  }, [children])
-
-  return (
-    <div
-      className={`library-genre-rows-wrap ${canScrollLeft ? 'has-scroll-left' : ''} ${canScrollRight ? 'has-scroll-right' : ''}`}
-    >
-      <div
-        ref={scrollRef}
-        className={`library-genre-rows ${isOverflowing ? 'library-genre-rows--overflow' : ''}`}
-      >
-        {children}
-      </div>
-    </div>
-  )
-}
 
 export function LibraryBrowse() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -884,7 +813,6 @@ export function LibraryBrowse() {
             ) : (
               Array.from(papersByGenre.entries()).map(([genreName, papersInGenre], genreIndex) => {
                 const GenreIcon = getGenreIcon(genreName)
-                const { isOverflowing, rows, getCardFlex } = getGenreRowLayout(papersInGenre, genreIndex)
                 return (
                   <ScrollSection key={genreName} as="section" className="library-genre-section">
                     <div className="library-genre-section__header">
@@ -897,24 +825,20 @@ export function LibraryBrowse() {
                       </div>
                     </div>
 
-                    <GenreRowsContainer isOverflowing={isOverflowing}>
-                      {rows.map((rowPapers, rowIdx) => (
-                        <div key={rowIdx} className="library-genre-row">
-                          {rowPapers.map((paper, cardIdx) => {
-                            const flexWeight = getCardFlex(rowPapers.length, rowIdx, cardIdx)
-                            return (
-                              <div
-                                key={paper.id}
-                                className="library-genre-row__item"
-                                style={flexWeight !== undefined ? { flex: `${flexWeight} 1 0%` } : undefined}
-                              >
-                                <PaperCard paper={paper} compact showGenre={false} showInstitution={false} />
-                              </div>
-                            )
-                          })}
-                        </div>
-                      ))}
-                    </GenreRowsContainer>
+                    <CardGrid
+                      items={papersInGenre}
+                      seed={genreIndex}
+                      renderItem={(paper, cornerRadius) => (
+                        <PaperCard
+                          key={paper.id}
+                          paper={paper}
+                          compact
+                          showGenre={false}
+                          showInstitution={false}
+                          cornerRadius={cornerRadius}
+                        />
+                      )}
+                    />
                   </ScrollSection>
                 )
               })

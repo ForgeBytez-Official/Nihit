@@ -1,4 +1,5 @@
 import { FileText, Quote, ShieldCheck, Layers } from 'lucide-react'
+import { CardDesign, CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import './HomeFeatures.css'
 
 export function HomeFeatures() {
@@ -36,17 +37,19 @@ export function HomeFeatures() {
           </p>
         </div>
 
-        <div className="home-features-grid">
-          {features.map((item, idx) => (
-            <div key={idx} className="home-feature-card">
+        <CardGrid
+          items={features}
+          asymmetric={false}
+          renderItem={(item, cornerRadius) => (
+            <CardDesign cornerRadius={cornerRadius} className="home-feature-card">
               <div className="home-feature-card__icon-wrap">
                 {item.icon}
               </div>
               <h3 className="home-feature-card__title">{item.title}</h3>
               <p className="home-feature-card__desc">{item.description}</p>
-            </div>
-          ))}
-        </div>
+            </CardDesign>
+          )}
+        />
       </div>
     </section>
   )

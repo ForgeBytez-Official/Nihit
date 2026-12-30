@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react'
+import { getButtonCornerRadius } from '../../layout/elements_design/ElementsDesign'
 import {
   SEARCH_COMMAND_TAGS,
   type SearchCommandTag,
@@ -48,6 +49,11 @@ export const SearchTagsPicker: React.FC<SearchTagsPickerProps> = ({
           const isSelected = selectedIndex === idx
           const isActive = activeScope === tag.scope
 
+          const rowIdx = Math.floor(idx / 2)
+          const colIdx = idx % 2
+          const totalRows = Math.ceil(SEARCH_COMMAND_TAGS.length / 2)
+          const chipRadius = getButtonCornerRadius(rowIdx, colIdx, 2, totalRows)
+
           return (
             <button
               key={tag.scope}
@@ -55,6 +61,7 @@ export const SearchTagsPicker: React.FC<SearchTagsPickerProps> = ({
               type="button"
               role="option"
               aria-selected={isSelected}
+              style={{ borderRadius: chipRadius }}
               className={`search-tag-chip ${isSelected ? 'search-tag-chip--selected' : ''} ${
                 isActive ? 'search-tag-chip--active' : ''
               }`}

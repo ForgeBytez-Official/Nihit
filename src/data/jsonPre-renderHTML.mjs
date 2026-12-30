@@ -319,15 +319,19 @@ function main() {
       `<div id="root">${bodyHtml}</div>`,
     )
 
-    // Write the generated HTML into dist/library/<paperId>/index.html so Vite preview and Cloudflare Pages serve it at /library/<paperId>
+    // 1. Write the generated HTML beside the source JSON file
+    const sourceHtmlPath = path.join(path.dirname(filePath), 'index.html')
+    fs.writeFileSync(sourceHtmlPath, html, 'utf8')
+
+    // 2. Also write into dist/library/<paperId>/index.html so Vite preview and Cloudflare Pages serve it at /library/<paperId>
     const outDir = path.join(DIST_DIR, 'library', paperId)
     fs.mkdirSync(outDir, { recursive: true })
-    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8')
+    fs.copyFileSync(sourceHtmlPath, path.join(outDir, 'index.html'))
     generated++
   }
 
   console.log(
-    `[prerender] Generated ${generated} paper page(s) in ${path.relative(PROJECT_ROOT, DIST_DIR)}/library/ (skipped ${skipped}).`,
+    `[prerender] Generated ${generated} paper page(s) beside their JSON files and in ${path.relative(PROJECT_ROOT, DIST_DIR)}/library/ (skipped ${skipped}).`,
   )
   if (!SITE_ORIGIN) {
     console.warn(

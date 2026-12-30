@@ -11,6 +11,8 @@ import {
 import { getAllPapers, getPaperCount, getGenres } from '../../data/research_papers/researchPapers'
 import { FormattedAuthorName } from '../../components/ui/AuthorMark/AuthorMark'
 import '../../components/ui/AuthorMark/AuthorMark.css'
+import { CardDesign } from '../../components/layout/elements_design/ElementsDesign'
+import { ButtonDesign, ButtonGroup } from '../../components/layout/elements_design/ElementsDesign'
 import './HomeHero.css'
 
 export function HomeHero() {
@@ -33,17 +35,14 @@ export function HomeHero() {
             </p>
 
             {/* Quick links & CTA buttons */}
-            <div className="home-hero__cta-group">
-              <Link to="/library" className="home-hero__cta home-hero__cta--primary">
-                <BookOpen size={18} />
-                <span>Explore Catalog ({count} Papers)</span>
-                <ArrowRight size={16} />
-              </Link>
-              <Link to="/about" className="home-hero__cta home-hero__cta--secondary">
-                <LibraryIcon size={18} />
-                <span>About Our Mission</span>
-              </Link>
-            </div>
+            <ButtonGroup className="home-hero__cta-group">
+              <ButtonDesign to="/library" variant="primary" size="lg" leftIcon={<BookOpen size={18} />} rightIcon={<ArrowRight size={16} />}>
+                Explore Catalog ({count} Papers)
+              </ButtonDesign>
+              <ButtonDesign to="/about" variant="secondary" size="lg" leftIcon={<LibraryIcon size={18} />}>
+                About Our Mission
+              </ButtonDesign>
+            </ButtonGroup>
 
             {/* Stat Counters */}
             <div className="home-hero__stats">
@@ -82,7 +81,7 @@ export function HomeHero() {
               </div>
 
               {papers[0] && (
-                <div className="home-hero__spotlight-card">
+                <CardDesign className="home-hero__spotlight-card">
                   <span className="home-hero__spotlight-genre">{papers[0].genre}</span>
                   <h3 className="home-hero__spotlight-title">{papers[0].title}</h3>
                   <p className="home-hero__spotlight-authors">
@@ -103,7 +102,7 @@ export function HomeHero() {
                       <ChevronRight size={14} />
                     </Link>
                   </div>
-                </div>
+                </CardDesign>
               )}
 
               <div className="home-hero__quick-specs">

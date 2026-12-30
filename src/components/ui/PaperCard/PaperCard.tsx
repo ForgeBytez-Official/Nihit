@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { FileText, ArrowUpRight, Building2, Calendar, Tag } from 'lucide-react'
 import type { Paper } from '../../../lib/paperTypes'
 import { FormattedAuthorName } from '../AuthorMark/AuthorMark'
 import '../AuthorMark/AuthorMark.css'
+import { CardDesign } from '../../layout/elements_design/ElementsDesign'
 import './PaperCard.css'
 
 export function PaperCard({
@@ -11,11 +11,13 @@ export function PaperCard({
   compact = false,
   showGenre = true,
   showInstitution = true,
+  cornerRadius,
 }: {
   paper: Paper
   compact?: boolean
   showGenre?: boolean
   showInstitution?: boolean
+  cornerRadius?: string
 }) {
   const visibleAuthors = paper.authors.slice(0, 2)
   const extra = paper.authors.length > 2 ? ` +${paper.authors.length - 2}` : ''
@@ -62,7 +64,11 @@ export function PaperCard({
   }, [showGenre, topKeywords.length])
 
   return (
-    <Link to={`/library/${paper.id}`} className={`paper-card ${compact ? 'paper-card--compact' : ''} group`}>
+    <CardDesign
+      to={`/library/${paper.id}`}
+      cornerRadius={cornerRadius}
+      className={`paper-card ${compact ? 'paper-card--compact' : ''} group`}
+    >
       <div className="paper-card__header">
         {showGenre ? (
           <span className="paper-card__genre">
@@ -136,7 +142,7 @@ export function PaperCard({
           <ArrowUpRight size={13} className="paper-card__arrow" />
         </span>
       </div>
-    </Link>
+    </CardDesign>
   )
 }
 

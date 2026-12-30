@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Users, ArrowRight } from 'lucide-react'
+import { CardDesign, CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import './AboutTeam.css'
 
 export function AboutTeam() {
@@ -29,18 +30,22 @@ export function AboutTeam() {
           <h2 className="about-section-title">Who Maintains the Archive</h2>
         </div>
 
-        <div className="about-team-grid">
-          {teamMembers.map((member, i) => (
-            <div key={i} className="about-team-card">
+        <CardGrid
+          items={teamMembers}
+          maxPerRow={3}
+          asymmetric={false}
+          className="about-team-grid-wrap"
+          renderItem={(member, cornerRadius) => (
+            <CardDesign cornerRadius={cornerRadius} className="about-team-card">
               <div className="about-team-avatar">
                 <Users size={20} className="text-[var(--color-accent-1)]" />
               </div>
               <h3 className="about-team-name">{member.name}</h3>
               <span className="about-team-role">{member.role}</span>
               <p className="about-team-bio">{member.bio}</p>
-            </div>
-          ))}
-        </div>
+            </CardDesign>
+          )}
+        />
 
         {/* Action CTA Box */}
         <div className="about-cta-banner">

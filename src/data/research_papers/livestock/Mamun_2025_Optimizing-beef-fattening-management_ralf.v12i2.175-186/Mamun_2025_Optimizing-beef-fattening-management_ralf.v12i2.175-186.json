@@ -1,0 +1,188 @@
+{
+    "id": "Mamun_2025_Optimizing-beef-fattening-management_ralf.v12i2.175-186",
+    "genre": "livestock",
+    "title": "Optimizing Beef Fattening Management Strategies in Sadar Upazila, Kushtia: A Comprehensive Study",
+    "authors": [
+        {
+            "name": "Mustakim Mamun",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Khairul Islam",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Alpha Kharbuja",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Md Zillur Rahman",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Md Ismile Hossain Bhuiyan",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Ahmed Istiaque Nirob",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Tahmina Sikder",
+            "role": "author",
+            "corresponding": false
+        },
+        {
+            "name": "Mahabbat Ali",
+            "role": "author",
+            "corresponding": true
+        }
+    ],
+    "institutions": [
+        {
+            "name": "Department of Animal Production and Management, Faculty of Animal Science and Veterinary Medicine, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Department of Anatomy, Histology and Physiology, Faculty of Animal Science and Veterinary Medicine, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Department of Surgery and Theriogenology, Faculty of Animal Science and Veterinary Medicine, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        },
+        {
+            "name": "Department of Pathology, Faculty of Animal Science and Veterinary Medicine, Sher-e-Bangla Agricultural University",
+            "location": "Dhaka-1207, Bangladesh"
+        }
+    ],
+    "year": 2025,
+    "publishedDate": "2025-08-31",
+    "doi": "10.3329/ralf.v12i2.84189",
+    "doiCode": "ralf.v12i2.84189",
+    "paperCode": "ralf.v12i2.175-186",
+    "license": "CC BY 4.0",
+    "keywords": [
+        "beef",
+        "biosecurity",
+        "management"
+    ],
+    "abstract": "Beef cattle are crucial for Bangladesh's economy, providing essential animal protein. However, beef cattle farmers in Kushtia Sadar Upazila, Kushtia District, face challenges like limited marketing channels, vaccination awareness, and disease outbreaks. A study interviewed 60 respondents, including 43.33% women and 24% young individuals, to examine the situation. Among the respondents, 36.67% raised cattle exclusively for Qurbani haat purposes, while 63.33% raised cattle for mixed purposes. Most farmers (73.33%) owned up to four cattle, with some managing larger herds. Indigenous cattle accounted for 36.63% of respondents, while crossbreed cattle made up 63.37%. The majority of farmers used typical feed ingredients for cattle's ration. Around 54% employed vitamin-mineral premix, while 46% did not. Disease prevalence indicated that nearly 70% of farms remained disease-free, but 20% encountered health issues like diarrhea and bloat. Lumpy skin disease affected almost 7% of farms, and foot and mouth disease affected 3%. When seeking medical support, 73.33% relied on village quacks, while 26.67% sought assistance from the Upazila veterinary hospital. Approximately 47% of respondents had connections with middlemen for marketing. The study revealed inadequate biosecurity practices on almost 40% of farms. To address the primitive management practices in beef cattle fattening and enhance production, the study highlighted the need for motivation and extension services. These measures can improve marketing, vaccination awareness, and disease prevention among beef cattle farmers in the region.",
+    "sections": [
+        {
+            "number": 1,
+            "title": "Introduction",
+            "content": [
+                "Beef cattle fattening supports rural livelihoods and animal protein supply in Bangladesh, particularly around Qurbani haats, yet smallholders face feed shortages, middlemen intermediaries, and low vaccination awareness."
+            ]
+        },
+        {
+            "number": 2,
+            "title": "Materials and methods",
+            "content": [
+                "A structured face-to-face survey of 60 beef fattening farmers was conducted in Kushtia Sadar Upazila from July to August 2024 and analyzed using descriptive statistics in SPSS v26.0.",
+                {
+                    "type": "image",
+                    "src": "./fig-1-study-area-bangladesh-and-kushtia-sadar-upazila.png",
+                    "caption": "Figure 1. Study Area Bangladesh map (Left) and Kushtia Sadar Upazila (Right)"
+                }
+            ]
+        },
+        {
+            "number": 3,
+            "title": "Results",
+            "content": [
+                "Respondents were predominantly middle-aged (36.67% aged 31-40), male (56.67%), self-funded (90%), and rearing small herds of up to four cattle (73.33%), mostly crossbreds (63.37%) acquired by purchase (79.9%).",
+                {
+                    "type": "image",
+                    "src": "./table-1-demographic-and-socioeconomic-analysis.png",
+                    "caption": "Table 1. Demographic and Socioeconomic Analysis of Livestock Fattening Practices for Qurbani in a Rural Community"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-2-herd-size-distribution-and-management-practices.png",
+                    "caption": "Table 2. Herd Size Distribution and Management Practices in Livestock Farms"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-3-characteristics-and-practices-of-cattle-types.png",
+                    "caption": "Table 3. Characteristics and Practices of Cattle Types, Sources, and Breeding Methods in a Study Population"
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "title": "Feeding Management",
+            "content": [
+                "Farmers favored homemade concentrate mixtures (76.7% regular) and straw with green grass (56.67%), while 40% of farms rated poor on biosecurity.",
+                {
+                    "type": "image",
+                    "src": "./table-4-diet-composition-and-usage-of-feed-supplements.png",
+                    "caption": "Table 4. Diet Composition and Usage of Feed Supplements among Livestock Owners in a Study Population"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-5-health-issues-medical-support-and-preventive-measures.png",
+                    "caption": "Table 5. Health Issues, Medical Support, and Preventive Measures in Livestock Management: A Six-Month Analysis"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-6-assessment-of-livestock-performance-and-management.png",
+                    "caption": "Table 6. Assessment of Livestock Performance and Management: Rating and Distribution Across Different Ranges"
+                },
+                "Local markets were used by 100% of respondents, 53.33% marketed directly, and price hikes (100%) and lack of medical support (90%) were the top reported constraints.",
+                {
+                    "type": "image",
+                    "src": "./fig-2-venn-diagram-on-popular-marketing-channel.png",
+                    "caption": "Figure 2. Venn diagram on popular marketing channel among the farmers"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-7-engagement-with-middlemen-in-livestock-transactions.png",
+                    "caption": "Table 7. Engagement with Middlemen in Livestock Transactions: Contact Frequency and Practices"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-8-attitudes-towards-beef-fattening.png",
+                    "caption": "Table 8. Attitudes Towards Beef Fattening: Perceptions of Difficulty, Profitability, Socio-economic Impact, and Comparison with Crop Production"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-9-challenges-and-issues-faced-by-livestock-owners.png",
+                    "caption": "Table 9. Challenges and Issues Faced by Livestock Owners: A Study on Price Hikes, Medical Support, Feed Availability, Disease Susceptibility, Marketing Facilities, and Training"
+                },
+                {
+                    "type": "image",
+                    "src": "./table-10-suggestions-for-improving-livestock-management.png",
+                    "caption": "Table 10. Suggestions for Improving Livestock Management and Market Conditions: Insights on Veterinary Services, Subsidies on Feed Ingredients, Quality Breeding Resources, and Government Market Monitoring"
+                }
+            ]
+        },
+        {
+            "number": 5,
+            "title": "Discussion",
+            "content": [
+                "Women's participation (43.33%) and homemade ration adoption align with regional fattening trends, while low vaccination (13.33%) and reliance on quacks (73.33%) highlight veterinary service gaps."
+            ]
+        },
+        {
+            "number": 6,
+            "title": "Conclusion",
+            "content": [
+                "Small-scale beef fattening in Kushtia Sadar relies largely on traditional practices; improved biosecurity, vaccination compliance, feed subsidies, and veterinary outreach are needed."
+            ]
+        }
+    ],
+    "pdf": "paper.pdf",
+    "source": "pdf",
+    "verification": "verified",
+    "citations": {
+        "source": "Mamun, M., Islam, K., Kharbuja, A., Rahman, M. Z., Bhuiyan, M. I. H., Nirob, A. I., Sikder, T., & Ali, M. (2025). Optimizing Beef Fattening Management Strategies in Sadar Upazila, Kushtia: A Comprehensive Study. Research in Agriculture, Livestock and Fisheries, 12(2), 175-186. https://doi.org/10.3329/ralf.v12i2.84189"
+    }
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { getAllPapers } from '../../data/research_papers/researchPapers'
 import { PaperCard } from '../../components/ui/PaperCard/PaperCard'
+import { CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import './HomeFeatured.css'
 
 export function HomeFeatured() {
@@ -22,11 +23,13 @@ export function HomeFeatured() {
           </Link>
         </div>
 
-        <div className="home-featured-grid">
-          {featured.map(paper => (
-            <PaperCard key={paper.id} paper={paper} />
-          ))}
-        </div>
+        <CardGrid
+          items={featured}
+          asymmetric={false}
+          renderItem={(paper, cornerRadius) => (
+            <PaperCard key={paper.id} paper={paper} cornerRadius={cornerRadius} />
+          )}
+        />
       </div>
     </section>
   )

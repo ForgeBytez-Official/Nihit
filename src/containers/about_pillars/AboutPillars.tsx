@@ -1,4 +1,5 @@
 import { Database, ShieldCheck, Cpu, Globe2 } from 'lucide-react'
+import { CardDesign, CardGrid } from '../../components/layout/elements_design/ElementsDesign'
 import './AboutPillars.css'
 
 export function AboutPillars() {
@@ -36,15 +37,18 @@ export function AboutPillars() {
           </p>
         </div>
 
-        <div className="about-pillars-grid">
-          {pillars.map((pillar, i) => (
-            <div key={i} className="about-pillar-card">
+        <CardGrid
+          items={pillars}
+          maxPerRow={2}
+          asymmetric={false}
+          renderItem={(pillar, cornerRadius) => (
+            <CardDesign cornerRadius={cornerRadius} className="about-pillar-card">
               <div className="about-pillar-icon">{pillar.icon}</div>
               <h3 className="about-pillar-title">{pillar.title}</h3>
               <p className="about-pillar-desc">{pillar.desc}</p>
-            </div>
-          ))}
-        </div>
+            </CardDesign>
+          )}
+        />
       </div>
     </section>
   )
